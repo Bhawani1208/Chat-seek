@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat Seek | Gaming Universe</title>
+<meta name="description" content="Chat Seek - Discover your next favorite game.">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #090b12;
+  --panel: #131725;
+  --text: #f5f6fa;
+  --muted: #929bad;
+  --accent: #b7ff5a;
+  --border: #272d3b;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+
+header {
+  max-width: 1200px;
+  margin: auto;
+  padding: 22px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font: 700 23px 'Space Grotesk', sans-serif;
+  letter-spacing: 2px;
+}
+
+.logo span { color: var(--accent); }
+
+nav { display: flex; gap: 30px; }
+
+nav a {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+nav a:hover { color: var(--accent); }
+
+.header-button, .primary-button {
+  background: var(--accent);
+  color: #10150b;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hero {
+  max-width: 1200px;
+  margin: auto;
+  min-height: 540px;
+  padding: 85px 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font: 700 clamp(50px, 7vw, 85px)/1 'Space Grotesk', sans-serif;
+  letter-spacing: -4px;
+  margin: 24px 0;
+}
+
+h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 480px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.secondary-button {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.hero-art {
+  height: 380px;
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at 50% 50%, #8b5cff88, transparent 50%),
+    linear-gradient(135deg, #22204a, #101522 75%);
+  border: 1px solid #9b83ff55;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-art::before {
+  content: "✦";
+  font-size: 220px;
+  color: var(--accent);
+  text-shadow: 0 0 60px #b7ff5a88;
+}
+
+.art-label {
+  position: absolute;
+  bottom: 25px;
+  right: 25px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #ddd;
+}
+
+section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 65px 25px;
+}
+
+.section-title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+h2 {
+  font: 700 36px 'Space Grotesk', sans-serif;
+  margin: 12px 0 0;
+}
+
+h2 span { color: var(--muted); }
+
+.featured {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.feature-card, .game-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.feature-card:hover, .game-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+.feature-art {
+  height: 190px;
+  display: grid;
+  place-items: center;
+  font: 700 32px 'Space Grotesk', sans-serif;
+  text-align: center;
+  text-shadow: 0 5px 25px #000;
+}
+
+.purple {
+  background: radial-gradient(circle, #8355bd, #29204b);
+}
+
+.orange {
+  background: radial-gradient(circle, #d87943, #462538);
+}
+
+.blue {
+  background: radial-gradient(circle, #258f9e, #152541);
+}
+
+.green {
+  background: radial-gradient(circle, #65a766, #193d36);
+}
+
+.feature-info, .game-info {
+  padding: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.feature-info h3, .game-info h3 {
+  font: 600 15px 'Space Grotesk', sans-serif;
+  margin: 0 0 6px;
+}
+
+.feature-info p, .game-info p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0;
+}
+
+.rating { color: var(--accent); font-size: 12px; }
+
+.library {
+  border-top: 1px solid var(--border);
+  margin-top: 25px;
+}
+
+.search-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0;
+}
+
+#search {
+  flex: 1;
+  min-width: 220px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  color: white;
+  outline: none;
+}
+
+#search:focus { border-color: var(--accent); }
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter {
+  padding: 12px 15px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filter.active, .filter:hover {
+  background: var(--accent);
+  color: #10150b;
+  border-color: var(--accent);
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.game-art {
+  height: 175px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.game-art strong {
+  font: 700 27px 'Space Grotesk', sans-serif;
+  letter-spacing: -1px;
+}
+
+.game-art small { color: #ffffffbb; }
+
+.save {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--accent);
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.save.saved {
+  background: var(--accent);
+  color: #10150b;
+}
+
+.empty {
+  display: none;
+  color: var(--muted);
+  text-align: center;
+  padding: 30px;
+}
+
+.community {
+  margin-top: 60px;
+  margin-bottom: 60px;
+  padding: 55px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #20253c, #32204e);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.community p { color: var(--muted); }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 30px 25px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#saved {
+  color: var(--accent);
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+body.light {
+  --bg: #f3f5f9;
+  --panel: #ffffff;
+  --text: #171b27;
+  --muted: #657083;
+  --border: #dce1e9;
+}
+
+body.light #search { color: #171b27; }
+
+@media(max-width: 750px) {
+  header { flex-wrap: wrap; gap: 15px; }
+  nav { order: 3; width: 100%; justify-content: center; }
+  .hero { grid-template-columns: 1fr; padding-top: 55px; }
+  .hero-art { height: 280px; }
+  .featured, .games { grid-template-columns: repeat(2, 1fr); }
+  .community { padding: 30px; flex-direction: column; align-items: flex-start; }
+}
+
+@media(max-width: 480px) {
+  h1 { font-size: 52px; }
+  h2 { font-size: 28px; }
+  .featured, .games { grid-template-columns: 1fr; }
+  .hero-buttons { flex-wrap: wrap; }
+  .section-title { align-items: flex-start; flex-direction: column; gap: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="#">CHAT <span>SEEK.</span></a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#trending">Trending</a>
+    <a href="#games">Games</a>
+    <a href="#community">Community</a>
+  </nav>
+  <button class="header-button" id="theme">Change theme</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">WELCOME TO THE GAMING UNIVERSE</div>
+    <h1>PLAY MORE.<br><span>SEARCH LESS.</span></h1>
+    <p>Discover awesome games, explore new worlds and find your next gaming obsession. Welcome to Chat Seek!</p>
+    <div class="hero-buttons">
+      <a class="primary-button" href="#games">Explore Games →</a>
+      <a class="secondary-button" href="#trending">See Trending ↗</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="art-label">YOUR NEXT ADVENTURE STARTS HERE</div>
+  </div>
+</section>
+
+<section id="trending">
+  <div class="section-title">
+    <div>
+      <div class="eyebrow">POPULAR RIGHT NOW</div>
+      <h2>Trending <span>Games</span></h2>
+    </div>
+  </div>
+
+  <div class="featured">
+    <article class="feature-card">
+      <div class="feature-art purple">NEXUS<br>PROTOCOL</div>
+      <div class="feature-info">
+        <div><h3>Nexus Protocol</h3><p>Action · Multiplayer</p></div>
+        <span class="rating">★ 9.4</span>
+      </div>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-art orange">DRIFT<br>CLUB</div>
+      <div class="feature-info">
+        <div><h3>Drift Club</h3><p>Racing · Sports</p></div>
+        <span class="rating">★ 9.1</span>
+      </div>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-art blue">ECHO<br>FALL</div>
+      <div class="feature-info">
+        <div><h3>Echo Fall</h3><p>Adventure · Story</p></div>
+        <span class="rating">★ 8.9</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="library" id="games">
+  <div class="section-title">
+    <div>
+      <div class="eyebrow">FIND YOUR NEXT QUEST</div>
+      <h2>Explore the <span>Library</span></h2>
+    </div>
+  </div>
+
+  <div class="search-area">
+    <input id="search" type="search" placeholder="Search for a game...">
+    <div class="filters">
+      <button class="filter active" data-category="All">All</button>
+      <button class="filter" data-category="Action">Action</button>
+      <button class="filter" data-category="Adventure">Adventure</button>
+      <button class="filter" data-category="Racing">Racing</button>
+      <button class="filter" data-category="Strategy">Strategy</button>
+    </div>
+  </div>
+
+  <div class="games" id="gameList">
+
+    <article class="game-card" data-name="Apex Circuit" data-category="Action">
+      <div class="game-art blue"><small>01 / ACTION</small><strong>APEX<br>CIRCUIT</strong></div>
+      <div class="game-info">
+        <div><h3>Apex Circuit</h3><p>Action · Competitive</p></div>
+        <button class="save" aria-label="Save Apex Circuit">＋</button>
+      </div>
+    </article>
+
+    <article class="game-card" data-name="Moonlight Valley" data-category="Adventure">
+      <div class="game-art purple"><small>02 / ADVENTURE</small><strong>MOONLIGHT<br>VALLEY</strong></div>
+      <div class="game-info">
+        <div><h3>Moonlight Valley</h3><p>Adventure · Open world</p></div>
+        <button class="save" aria-label="Save Moonlight Valley">＋</button>
+      </div>
+    </article>
+
+    <article class="game-card" data-name="Velocity X" data-category="Racing">
+      <div class="game-art orange"><small>03 / RACING</small><strong>VELOCITY<br>X</strong></div>
+      <div class="game-info">
+        <div><h3>Velocity X</h3><p>Racing · Arcade</p></div>
+        <button class="save" aria-label="Save Velocity X">＋</button>
+      </div>
+    </article>
+
+    <article class="game-card" data-name="Kingdoms Beyond" data-category="Strategy">
+      <div class="game-art green"><small>04 / STRATEGY</small><strong>KINGDOMS<br>BEYOND</strong></div>
+      <div class="game-info">
+        <div><h3>Kingdoms Beyond</h3><p>Strategy · Fantasy</p></div>
+        <button class="save" aria-label="Save Kingdoms Beyond">＋</button>
+      </div>
+    </article>
+
+    <article class="game-card" data-name="Neon Rebellion" data-category="Action">
+      <div class="game-art purple"><small>05 / ACTION</small><strong>NEON<br>REBELLION</strong></div>
+      <div class="game-info">
+        <div><h3>Neon Rebellion</h3><p>Action · Shooter</p></div>
+        <button class="save" aria-label="Save Neon Rebellion">＋</button>
+      </div>
+    </article>
+
+    <article class="game-card" data-name="Wildwood Tales" data-category="Adventure">
+      <div class="game-art green"><small>06 / ADVENTURE</small><strong>WILDWOOD<br>TALES</strong></div>
+      <div class="game-info">
+        <div><h3>Wildwood Tales</h3><p>Adventure · Story</p></div>
+        <button class="save" aria-label="Save Wildwood Tales">＋</button>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="empty" id="empty">No games found. Try another search.</p>
+  <div id="saved">Your saved games will appear here.</div>
+</section>
+
+<section class="community" id="community">
+  <div>
+    <div class="eyebrow">BUILT FOR GAMERS</div>
+    <h2>Ready to level up?</h2>
+    <p>Your next favorite game is waiting for you.</p>
+  </div>
+  <a href="#games" class="primary-button">Find Your Game →</a>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo">CHAT <span>SEEK.</span></div>
+  <p>© <span id="year"></span> Chat Seek. Made for gamers.</p>
+  <p>Play more. Search less.</p>
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const cards = [...document.querySelectorAll(".game-card")];
+const filters = document.querySelectorAll(".filter");
+const empty = document.getElementById("empty");
+const savedText = document.getElementById("saved");
+
+let category = "All";
+let saved = JSON.parse(localStorage.getItem("chatSeekSaved") || "[]");
+
+function renderSaved() {
+  savedText.textContent = saved.length
+    ? "★ Saved games: " + saved.join(" · ")
+    : "Your saved games will appear here.";
+}
+
+function applyFilters() {
+  const query = search.value.toLowerCase().trim();
+  let count = 0;
+
+  cards.forEach(card => {
+    const matchName = card.dataset.name.toLowerCase().includes(query);
+    const matchCategory = category === "All" || card.dataset.category === category;
+    const visible = matchName && matchCategory;
+    card.style.display = visible ? "" : "none";
+    if (visible) count++;
+  });
+
+  empty.style.display = count ? "none" : "block";
+}
+
+filters.forEach(button => {
+  button.addEventListener("click", () => {
+    filters.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    category = button.dataset.category;
+    applyFilters();
+  });
+});
+
+search.addEventListener("input", applyFilters);
+
+cards.forEach(card => {
+  const button = card.querySelector(".save");
+  const name = card.dataset.name;
+
+  if (saved.includes(name)) {
+    button.classList.add("saved");
+    button.textContent = "✓";
+  }
+
+  button.addEventListener("click", () => {
+    if (saved.includes(name)) {
+      saved = saved.filter(item => item !== name);
+      button.textContent = "＋";
+      button.classList.remove("saved");
+    } else {
+      saved.push(name);
+      button.textContent = "✓";
+      button.classList.add("saved");
+    }
+
+    localStorage.setItem("chatSeekSaved", JSON.stringify(saved));
+    renderSaved();
+  });
+});
+
+document.getElementById("theme").addEventListener("click", () => {
+  document.body.classList.toggle("light");
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+renderSaved();
+applyFilters();
+</script>
+
+</body>
+</html>
