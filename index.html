@@ -4,375 +4,274 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chat Seek | Gaming Universe</title>
-<meta name="description" content="Chat Seek - Discover your next favorite game.">
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080b13">
+<title>Chat Seek - 3D Arcade</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg: #090b12;
-  --panel: #131725;
-  --text: #f5f6fa;
-  --muted: #929bad;
-  --accent: #b7ff5a;
-  --border: #272d3b;
+  --bg:#080b13;
+  --panel:#111827;
+  --text:#f4f7fb;
+  --muted:#9aa7ba;
+  --line:#273348;
+  --lime:#b7ff5a;
 }
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"DM Sans",sans-serif;
 }
-
-a { color: inherit; text-decoration: none; }
-
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
 header {
-  max-width: 1200px;
-  margin: auto;
-  padding: 22px 25px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
+  max-width:1240px;
+  height:76px;
+  margin:auto;
+  padding:0 26px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #ffffff12;
 }
-
-.logo {
-  font: 700 23px 'Space Grotesk', sans-serif;
-  letter-spacing: 2px;
+.brand {
+  font:700 20px "Space Grotesk",sans-serif;
+  letter-spacing:2px;
 }
-
-.logo span { color: var(--accent); }
-
-nav { display: flex; gap: 30px; }
-
-nav a {
-  color: var(--muted);
-  font-size: 13px;
+.brand span {color:var(--lime)}
+nav {display:flex;gap:25px;color:var(--muted);font-size:13px}
+nav a:hover {color:var(--lime)}
+.pill {
+  border:1px solid #b7ff5a55;
+  border-radius:30px;
+  padding:8px 13px;
+  color:var(--lime);
+  font-size:10px;
 }
-
-nav a:hover { color: var(--accent); }
-
-.header-button, .primary-button {
-  background: var(--accent);
-  color: #10150b;
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 6px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
+main {max-width:1240px;margin:auto;padding:0 26px}
 .hero {
-  max-width: 1200px;
-  margin: auto;
-  min-height: 540px;
-  padding: 85px 25px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 40px;
+  min-height:420px;
+  display:grid;
+  grid-template-columns:1fr .9fr;
+  gap:30px;
+  align-items:center;
+  padding:65px 0;
 }
-
-.eyebrow {
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
+.kicker {
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:var(--lime);
 }
-
 h1 {
-  font: 700 clamp(50px, 7vw, 85px)/1 'Space Grotesk', sans-serif;
-  letter-spacing: -4px;
-  margin: 24px 0;
+  font:700 clamp(48px,6.6vw,82px)/.98 "Space Grotesk",sans-serif;
+  letter-spacing:-4px;
+  margin:20px 0;
 }
-
 h1 span {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--accent);
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--lime);
 }
-
-.hero p {
-  color: var(--muted);
-  line-height: 1.9;
-  max-width: 480px;
+.hero p {max-width:520px;color:var(--muted);line-height:1.8;font-size:14px}
+.primary,.secondary,.mode-button,.action-button {
+  border:0;
+  border-radius:7px;
+  padding:13px 18px;
+  font-weight:800;
 }
-
-.hero-buttons {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  margin-top: 30px;
+.primary {
+  background:var(--lime);
+  color:#10150b;
+  display:inline-block;
+  margin-top:12px;
 }
-
-.secondary-button {
-  color: var(--text);
-  font-size: 13px;
-}
-
 .hero-art {
-  height: 380px;
-  border-radius: 25px;
-  background:
-    radial-gradient(circle at 50% 50%, #8b5cff88, transparent 50%),
-    linear-gradient(135deg, #22204a, #101522 75%);
-  border: 1px solid #9b83ff55;
-  display: grid;
-  place-items: center;
-  position: relative;
-  overflow: hidden;
+  height:280px;
+  border:1px solid #a58aff55;
+  border-radius:22px;
+  background:radial-gradient(circle at 55% 48%,#a58aff66,transparent 44%),linear-gradient(145deg,#202847,#101522 70%);
+  display:grid;
+  place-items:center;
 }
-
-.hero-art::before {
-  content: "✦";
-  font-size: 220px;
-  color: var(--accent);
-  text-shadow: 0 0 60px #b7ff5a88;
+.hero-car {font-size:120px;filter:drop-shadow(0 0 28px #b7ff5a88)}
+.section-head {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin:18px 0 22px;
 }
-
-.art-label {
-  position: absolute;
-  bottom: 25px;
-  right: 25px;
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: #ddd;
+h2 {font:700 32px "Space Grotesk",sans-serif;margin:8px 0}
+.sub {color:var(--muted);font-size:13px;line-height:1.7}
+.modes {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-bottom:54px;
 }
-
-section {
-  max-width: 1200px;
-  margin: auto;
-  padding: 65px 25px;
+.mode-card {
+  background:linear-gradient(145deg,#151e30,#0e1420);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  transition:.2s;
 }
-
-.section-title {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  margin-bottom: 30px;
+.mode-card:hover {border-color:var(--lime);transform:translateY(-4px)}
+.mode-art {
+  height:145px;
+  display:grid;
+  place-items:center;
+  font-size:66px;
 }
-
-h2 {
-  font: 700 36px 'Space Grotesk', sans-serif;
-  margin: 12px 0 0;
+.race-art {background:linear-gradient(135deg,#152e42,#14152c)}
+.soccer-art {background:linear-gradient(135deg,#123c31,#10251f)}
+.basket-art {background:linear-gradient(135deg,#492719,#201826)}
+.baseball-art {background:linear-gradient(135deg,#34274a,#171b31)}
+.mode-copy {padding:16px}
+.mode-copy h3 {font:700 17px "Space Grotesk",sans-serif;margin:0 0 6px}
+.mode-copy p {font-size:11px;color:var(--muted);line-height:1.5;min-height:34px}
+.mode-button {
+  width:100%;
+  background:var(--lime);
+  color:#10150b;
+  padding:11px;
+  font-size:11px;
 }
-
-h2 span { color: var(--muted); }
-
-.featured {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+#gameSection {
+  display:none;
+  border-top:1px solid var(--line);
+  padding:36px 0 58px;
 }
-
-.feature-card, .game-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-  transition: .25s;
+.game-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:15px;
 }
-
-.feature-card:hover, .game-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--accent);
+.game-title-wrap h2 {margin:5px 0}
+.game-top-actions {display:flex;gap:8px}
+.secondary {
+  background:#1a2435;
+  border:1px solid #334158;
+  color:white;
+  padding:10px 13px;
+  font-size:11px;
 }
-
-.feature-art {
-  height: 190px;
-  display: grid;
-  place-items: center;
-  font: 700 32px 'Space Grotesk', sans-serif;
-  text-align: center;
-  text-shadow: 0 5px 25px #000;
+.stage {
+  height:min(62vw,560px);
+  min-height:370px;
+  position:relative;
+  border:1px solid #334058;
+  border-radius:14px;
+  overflow:hidden;
+  background:#101827;
 }
-
-.purple {
-  background: radial-gradient(circle, #8355bd, #29204b);
+#gameCanvas {width:100%;height:100%;display:block}
+.hud {
+  position:absolute;
+  top:14px;
+  left:14px;
+  right:14px;
+  display:flex;
+  gap:8px;
+  justify-content:space-between;
+  pointer-events:none;
 }
-
-.orange {
-  background: radial-gradient(circle, #d87943, #462538);
+.hud-card {
+  background:#07101bd9;
+  border:1px solid #ffffff20;
+  border-radius:8px;
+  padding:10px 13px;
+  min-width:100px;
 }
-
-.blue {
-  background: radial-gradient(circle, #258f9e, #152541);
+.hud-label {font-size:8px;color:#9eafc7;letter-spacing:1.4px;font-weight:800}
+.hud-value {
+  font:700 20px "Space Grotesk",sans-serif;
+  color:var(--lime);
+  margin-top:3px;
 }
-
-.green {
-  background: radial-gradient(circle, #65a766, #193d36);
+#gameMessage {
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  max-width:82%;
+  text-align:center;
+  padding:13px 18px;
+  border-radius:9px;
+  background:#07101bd9;
+  border:1px solid #ffffff22;
+  font-weight:700;
+  font-size:14px;
+  pointer-events:none;
 }
-
-.feature-info, .game-info {
-  padding: 17px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.controls {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:14px;
+  flex-wrap:wrap;
 }
-
-.feature-info h3, .game-info h3 {
-  font: 600 15px 'Space Grotesk', sans-serif;
-  margin: 0 0 6px;
+.control-group {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.action-button {background:var(--lime);color:#11170b;min-width:105px}
+.control-button {
+  background:#1b2639;
+  color:white;
+  border:1px solid #364760;
+  border-radius:7px;
+  padding:12px 16px;
+  font-weight:800;
+  min-width:48px;
+  touch-action:none;
 }
-
-.feature-info p, .game-info p {
-  color: var(--muted);
-  font-size: 11px;
-  margin: 0;
+.control-button:active,.control-button.pressed {background:#34465f}
+#powerWrap {display:none;align-items:center;gap:9px;color:var(--muted);font-size:11px}
+#power {accent-color:var(--lime);width:110px}
+.help {margin-top:13px;color:var(--muted);font-size:11px;line-height:1.7}
+.notice {
+  border:1px solid #a58aff44;
+  background:#17142a;
+  border-radius:10px;
+  padding:16px 18px;
+  color:#c9c2e8;
+  font-size:12px;
+  line-height:1.7;
+  margin:8px 0 45px;
 }
-
-.rating { color: var(--accent); font-size: 12px; }
-
-.library {
-  border-top: 1px solid var(--border);
-  margin-top: 25px;
-}
-
-.search-area {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 28px 0;
-}
-
-#search {
-  flex: 1;
-  min-width: 220px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 14px;
-  color: white;
-  outline: none;
-}
-
-#search:focus { border-color: var(--accent); }
-
-.filters {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.filter {
-  padding: 12px 15px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.filter.active, .filter:hover {
-  background: var(--accent);
-  color: #10150b;
-  border-color: var(--accent);
-}
-
-.games {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.game-art {
-  height: 175px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  font-size: 9px;
-  letter-spacing: 2px;
-}
-
-.game-art strong {
-  font: 700 27px 'Space Grotesk', sans-serif;
-  letter-spacing: -1px;
-}
-
-.game-art small { color: #ffffffbb; }
-
-.save {
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--accent);
-  width: 33px;
-  height: 33px;
-  border-radius: 50%;
-  cursor: pointer;
-  font-size: 18px;
-}
-
-.save.saved {
-  background: var(--accent);
-  color: #10150b;
-}
-
-.empty {
-  display: none;
-  color: var(--muted);
-  text-align: center;
-  padding: 30px;
-}
-
-.community {
-  margin-top: 60px;
-  margin-bottom: 60px;
-  padding: 55px;
-  border-radius: 12px;
-  background: linear-gradient(120deg, #20253c, #32204e);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-}
-
-.community p { color: var(--muted); }
-
 footer {
-  border-top: 1px solid var(--border);
-  padding: 30px 25px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
+  border-top:1px solid var(--line);
+  padding:26px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
 }
-
-#saved {
-  color: var(--accent);
-  font-size: 12px;
-  margin-top: 25px;
+@media(max-width:900px) {
+  .modes {grid-template-columns:repeat(2,1fr)}
+  .hero {grid-template-columns:1fr .8fr}
 }
-
-body.light {
-  --bg: #f3f5f9;
-  --panel: #ffffff;
-  --text: #171b27;
-  --muted: #657083;
-  --border: #dce1e9;
+@media(max-width:620px) {
+  header {padding:0 17px}
+  nav {display:none}
+  main {padding:0 17px}
+  .hero {grid-template-columns:1fr;padding:47px 0 35px}
+  .hero-art {height:180px}
+  .hero-car {font-size:85px}
+  .modes {grid-template-columns:1fr 1fr;gap:10px}
+  .mode-art {height:110px;font-size:49px}
+  .mode-copy {padding:12px}
+  .mode-copy h3 {font-size:14px}
+  .stage {height:68vh;min-height:390px;max-height:600px}
+  .hud {top:8px;left:8px;right:8px;gap:5px}
+  .hud-card {padding:7px 8px;min-width:65px}
+  .hud-label {font-size:7px}
+  .hud-value {font-size:14px}
 }
-
-body.light #search { color: #171b27; }
-
-@media(max-width: 750px) {
-  header { flex-wrap: wrap; gap: 15px; }
-  nav { order: 3; width: 100%; justify-content: center; }
-  .hero { grid-template-columns: 1fr; padding-top: 55px; }
-  .hero-art { height: 280px; }
-  .featured, .games { grid-template-columns: repeat(2, 1fr); }
-  .community { padding: 30px; flex-direction: column; align-items: flex-start; }
-}
-
-@media(max-width: 480px) {
-  h1 { font-size: 52px; }
-  h2 { font-size: 28px; }
-  .featured, .games { grid-template-columns: 1fr; }
-  .hero-buttons { flex-wrap: wrap; }
-  .section-title { align-items: flex-start; flex-direction: column; gap: 10px; }
+@media(max-width:390px) {
+  .modes {grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -380,234 +279,1296 @@ body.light #search { color: #171b27; }
 <body>
 
 <header>
-  <a class="logo" href="#">CHAT <span>SEEK.</span></a>
+  <a class="brand" href="#"><span>CHAT</span> <span>SEEK.</span></a>
   <nav>
     <a href="#home">Home</a>
-    <a href="#trending">Trending</a>
-    <a href="#games">Games</a>
-    <a href="#community">Community</a>
+    <a href="#games">3D Arcade</a>
   </nav>
-  <button class="header-button" id="theme">Change theme</button>
+  <div class="pill">LIVE 3D ARCADE</div>
 </header>
 
 <main>
+
 <section class="hero" id="home">
   <div>
-    <div class="eyebrow">WELCOME TO THE GAMING UNIVERSE</div>
-    <h1>PLAY MORE.<br><span>SEARCH LESS.</span></h1>
-    <p>Discover awesome games, explore new worlds and find your next gaming obsession. Welcome to Chat Seek!</p>
-    <div class="hero-buttons">
-      <a class="primary-button" href="#games">Explore Games →</a>
-      <a class="secondary-button" href="#trending">See Trending ↗</a>
-    </div>
+    <div class="kicker">YOUR WORLD. YOUR GAME. YOUR RULES.</div>
+    <h1>GO BEYOND<br><span>THE SCREEN.</span></h1>
+    <p>Jump into real-time 3D browser games. Drive through traffic, take a penalty, sink a basketball or swing for a home run.</p>
+    <a class="primary" href="#games">CHOOSE YOUR GAME ↓</a>
   </div>
-  <div class="hero-art">
-    <div class="art-label">YOUR NEXT ADVENTURE STARTS HERE</div>
-  </div>
+  <div class="hero-art"><div class="hero-car">🏎️</div></div>
 </section>
 
-<section id="trending">
-  <div class="section-title">
+<section id="games">
+  <div class="section-head">
     <div>
-      <div class="eyebrow">POPULAR RIGHT NOW</div>
-      <h2>Trending <span>Games</span></h2>
+      <div class="kicker">PICK YOUR MODE</div>
+      <h2>Enter the 3D arcade</h2>
     </div>
+    <div class="sub">4 playable game modes</div>
   </div>
 
-  <div class="featured">
-    <article class="feature-card">
-      <div class="feature-art purple">NEXUS<br>PROTOCOL</div>
-      <div class="feature-info">
-        <div><h3>Nexus Protocol</h3><p>Action · Multiplayer</p></div>
-        <span class="rating">★ 9.4</span>
+  <div class="modes">
+
+    <article class="mode-card">
+      <div class="mode-art race-art">🏎️</div>
+      <div class="mode-copy">
+        <h3>Neon Street Racer</h3>
+        <p>Drive, dodge traffic and use nitro boost.</p>
+        <button class="mode-button" data-mode="race">START DRIVING →</button>
       </div>
     </article>
 
-    <article class="feature-card">
-      <div class="feature-art orange">DRIFT<br>CLUB</div>
-      <div class="feature-info">
-        <div><h3>Drift Club</h3><p>Racing · Sports</p></div>
-        <span class="rating">★ 9.1</span>
+    <article class="mode-card">
+      <div class="mode-art soccer-art">⚽</div>
+      <div class="mode-copy">
+        <h3>Penalty Shootout</h3>
+        <p>Aim your shot and beat the goalkeeper.</p>
+        <button class="mode-button" data-mode="soccer">TAKE THE SHOT →</button>
       </div>
     </article>
 
-    <article class="feature-card">
-      <div class="feature-art blue">ECHO<br>FALL</div>
-      <div class="feature-info">
-        <div><h3>Echo Fall</h3><p>Adventure · Story</p></div>
-        <span class="rating">★ 8.9</span>
+    <article class="mode-card">
+      <div class="mode-art basket-art">🏀</div>
+      <div class="mode-copy">
+        <h3>Basketball 3D</h3>
+        <p>Adjust aim and power to sink free throws.</p>
+        <button class="mode-button" data-mode="basketball">SHOOT HOOPS →</button>
       </div>
     </article>
+
+    <article class="mode-card">
+      <div class="mode-art baseball-art">⚾</div>
+      <div class="mode-copy">
+        <h3>Home Run Derby</h3>
+        <p>Time your swing and smash the ball.</p>
+        <button class="mode-button" data-mode="baseball">STEP UP TO BAT →</button>
+      </div>
+    </article>
+
   </div>
 </section>
 
-<section class="library" id="games">
-  <div class="section-title">
-    <div>
-      <div class="eyebrow">FIND YOUR NEXT QUEST</div>
-      <h2>Explore the <span>Library</span></h2>
+<section id="gameSection">
+
+  <div class="game-top">
+    <div class="game-title-wrap">
+      <div class="kicker">NOW PLAYING</div>
+      <h2 id="gameTitle">Neon Street Racer</h2>
+      <div class="sub" id="gameSubtitle">Dodge traffic and survive.</div>
+    </div>
+    <div class="game-top-actions">
+      <button class="secondary" id="restartButton">↻ Restart</button>
+      <button class="secondary" id="exitButton">✕ Exit</button>
     </div>
   </div>
 
-  <div class="search-area">
-    <input id="search" type="search" placeholder="Search for a game...">
-    <div class="filters">
-      <button class="filter active" data-category="All">All</button>
-      <button class="filter" data-category="Action">Action</button>
-      <button class="filter" data-category="Adventure">Adventure</button>
-      <button class="filter" data-category="Racing">Racing</button>
-      <button class="filter" data-category="Strategy">Strategy</button>
+  <div class="stage" id="stage">
+    <canvas id="gameCanvas"></canvas>
+
+    <div class="hud">
+      <div class="hud-card">
+        <div class="hud-label" id="metricLabel">SPEED</div>
+        <div class="hud-value" id="metricValue">0</div>
+      </div>
+      <div class="hud-card">
+        <div class="hud-label" id="scoreLabel">DISTANCE</div>
+        <div class="hud-value" id="scoreValue">0 m</div>
+      </div>
+      <div class="hud-card">
+        <div class="hud-label" id="extraLabel">LIVES</div>
+        <div class="hud-value" id="extraValue">♥ ♥ ♥</div>
+      </div>
     </div>
+
+    <div id="gameMessage">Choose a game to start.</div>
   </div>
 
-  <div class="games" id="gameList">
+  <div class="controls">
+    <div class="control-group">
+      <button class="control-button" id="leftButton">◀</button>
+      <button class="control-button" id="rightButton">▶</button>
+      <button class="control-button" id="upButton" style="display:none">▲</button>
+      <button class="control-button" id="downButton" style="display:none">▼</button>
+      <button class="control-button" id="boostButton" style="display:none">⚡ NITRO</button>
+    </div>
 
-    <article class="game-card" data-name="Apex Circuit" data-category="Action">
-      <div class="game-art blue"><small>01 / ACTION</small><strong>APEX<br>CIRCUIT</strong></div>
-      <div class="game-info">
-        <div><h3>Apex Circuit</h3><p>Action · Competitive</p></div>
-        <button class="save" aria-label="Save Apex Circuit">＋</button>
-      </div>
-    </article>
+    <div id="powerWrap">
+      <label for="power">POWER</label>
+      <input id="power" type="range" min="0.65" max="1.35" step="0.05" value="1">
+      <span id="powerValue">100%</span>
+    </div>
 
-    <article class="game-card" data-name="Moonlight Valley" data-category="Adventure">
-      <div class="game-art purple"><small>02 / ADVENTURE</small><strong>MOONLIGHT<br>VALLEY</strong></div>
-      <div class="game-info">
-        <div><h3>Moonlight Valley</h3><p>Adventure · Open world</p></div>
-        <button class="save" aria-label="Save Moonlight Valley">＋</button>
-      </div>
-    </article>
-
-    <article class="game-card" data-name="Velocity X" data-category="Racing">
-      <div class="game-art orange"><small>03 / RACING</small><strong>VELOCITY<br>X</strong></div>
-      <div class="game-info">
-        <div><h3>Velocity X</h3><p>Racing · Arcade</p></div>
-        <button class="save" aria-label="Save Velocity X">＋</button>
-      </div>
-    </article>
-
-    <article class="game-card" data-name="Kingdoms Beyond" data-category="Strategy">
-      <div class="game-art green"><small>04 / STRATEGY</small><strong>KINGDOMS<br>BEYOND</strong></div>
-      <div class="game-info">
-        <div><h3>Kingdoms Beyond</h3><p>Strategy · Fantasy</p></div>
-        <button class="save" aria-label="Save Kingdoms Beyond">＋</button>
-      </div>
-    </article>
-
-    <article class="game-card" data-name="Neon Rebellion" data-category="Action">
-      <div class="game-art purple"><small>05 / ACTION</small><strong>NEON<br>REBELLION</strong></div>
-      <div class="game-info">
-        <div><h3>Neon Rebellion</h3><p>Action · Shooter</p></div>
-        <button class="save" aria-label="Save Neon Rebellion">＋</button>
-      </div>
-    </article>
-
-    <article class="game-card" data-name="Wildwood Tales" data-category="Adventure">
-      <div class="game-art green"><small>06 / ADVENTURE</small><strong>WILDWOOD<br>TALES</strong></div>
-      <div class="game-info">
-        <div><h3>Wildwood Tales</h3><p>Adventure · Story</p></div>
-        <button class="save" aria-label="Save Wildwood Tales">＋</button>
-      </div>
-    </article>
-
+    <button class="action-button" id="actionButton">PLAY</button>
   </div>
 
-  <p class="empty" id="empty">No games found. Try another search.</p>
-  <div id="saved">Your saved games will appear here.</div>
+  <div class="help" id="gameHelp">
+    Use keyboard arrows or the on-screen controls.
+  </div>
 </section>
 
-<section class="community" id="community">
-  <div>
-    <div class="eyebrow">BUILT FOR GAMERS</div>
-    <h2>Ready to level up?</h2>
-    <p>Your next favorite game is waiting for you.</p>
-  </div>
-  <a href="#games" class="primary-button">Find Your Game →</a>
-</section>
+<div class="notice">
+  These are original lightweight 3D arcade prototypes using Three.js. They run in your browser. They are not full commercial games like GTA, FIFA or NBA 2K, and do not include online multiplayer.
+</div>
 
 </main>
 
 <footer>
-  <div class="logo">CHAT <span>SEEK.</span></div>
-  <p>© <span id="year"></span> Chat Seek. Made for gamers.</p>
-  <p>Play more. Search less.</p>
+  © <span id="year"></span> CHAT SEEK — PLAY MORE. SEARCH LESS.
 </footer>
 
-<script>
-const search = document.getElementById("search");
-const cards = [...document.querySelectorAll(".game-card")];
-const filters = document.querySelectorAll(".filter");
-const empty = document.getElementById("empty");
-const savedText = document.getElementById("saved");
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
-let category = "All";
-let saved = JSON.parse(localStorage.getItem("chatSeekSaved") || "[]");
+/* ENGINE */
 
-function renderSaved() {
-  savedText.textContent = saved.length
-    ? "★ Saved games: " + saved.join(" · ")
-    : "Your saved games will appear here.";
+const canvas=document.getElementById("gameCanvas");
+const stage=document.getElementById("stage");
+const gameSection=document.getElementById("gameSection");
+const titleEl=document.getElementById("gameTitle");
+const subtitleEl=document.getElementById("gameSubtitle");
+const messageEl=document.getElementById("gameMessage");
+const actionButton=document.getElementById("actionButton");
+const leftButton=document.getElementById("leftButton");
+const rightButton=document.getElementById("rightButton");
+const upButton=document.getElementById("upButton");
+const downButton=document.getElementById("downButton");
+const boostButton=document.getElementById("boostButton");
+const powerWrap=document.getElementById("powerWrap");
+const powerInput=document.getElementById("power");
+const powerValue=document.getElementById("powerValue");
+
+const metricLabel=document.getElementById("metricLabel");
+const metricValue=document.getElementById("metricValue");
+const scoreLabel=document.getElementById("scoreLabel");
+const scoreValue=document.getElementById("scoreValue");
+const extraLabel=document.getElementById("extraLabel");
+const extraValue=document.getElementById("extraValue");
+
+let renderer=null;
+let scene=null;
+let camera=null;
+let activeMode=null;
+let lastTime=0;
+
+const keys={
+  left:false,right:false,up:false,down:false,boost:false
+};
+
+const state={};
+
+function say(text){
+  messageEl.textContent=text;
+  messageEl.style.display=text?"block":"none";
 }
 
-function applyFilters() {
-  const query = search.value.toLowerCase().trim();
-  let count = 0;
-
-  cards.forEach(card => {
-    const matchName = card.dataset.name.toLowerCase().includes(query);
-    const matchCategory = category === "All" || card.dataset.category === category;
-    const visible = matchName && matchCategory;
-    card.style.display = visible ? "" : "none";
-    if (visible) count++;
-  });
-
-  empty.style.display = count ? "none" : "block";
+function hud(a,b,c,d,e,f){
+  metricLabel.textContent=a;
+  metricValue.textContent=b;
+  scoreLabel.textContent=c;
+  scoreValue.textContent=d;
+  extraLabel.textContent=e;
+  extraValue.textContent=f;
 }
 
-filters.forEach(button => {
-  button.addEventListener("click", () => {
-    filters.forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-    category = button.dataset.category;
-    applyFilters();
+function makeRenderer(){
+  if(renderer)return;
+  renderer=new THREE.WebGLRenderer({
+    canvas,
+    antialias:true,
+    alpha:false
   });
-});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  resizeRenderer();
+}
 
-search.addEventListener("input", applyFilters);
+function resizeRenderer(){
+  if(!renderer)return;
+  const w=Math.max(1,stage.clientWidth);
+  const h=Math.max(1,stage.clientHeight);
+  renderer.setSize(w,h,false);
+  if(camera){
+    camera.aspect=w/h;
+    camera.updateProjectionMatrix();
+  }
+}
 
-cards.forEach(card => {
-  const button = card.querySelector(".save");
-  const name = card.dataset.name;
+window.addEventListener("resize",resizeRenderer);
 
-  if (saved.includes(name)) {
-    button.classList.add("saved");
-    button.textContent = "✓";
+function resetScene(bg=0x101827,fogColor=0x101827){
+  scene=new THREE.Scene();
+  scene.background=new THREE.Color(bg);
+  scene.fog=new THREE.Fog(fogColor,45,190);
+
+  scene.add(new THREE.HemisphereLight(0xc7e5ff,0x253044,2));
+
+  const sun=new THREE.DirectionalLight(0xffffff,2.4);
+  sun.position.set(-15,28,14);
+  sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);
+  scene.add(sun);
+
+  camera=new THREE.PerspectiveCamera(
+    58,
+    stage.clientWidth/Math.max(stage.clientHeight,1),
+    0.1,
+    300
+  );
+}
+
+function mat(color,roughness=.72,metalness=0){
+  return new THREE.MeshStandardMaterial({
+    color,roughness,metalness
+  });
+}
+
+function box(parent,w,h,d,material,x=0,y=0,z=0){
+  const mesh=new THREE.Mesh(
+    new THREE.BoxGeometry(w,h,d),
+    material
+  );
+  mesh.position.set(x,y,z);
+  mesh.castShadow=true;
+  mesh.receiveShadow=true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function plane(parent,w,d,material,x=0,y=0,z=0){
+  const mesh=new THREE.Mesh(
+    new THREE.PlaneGeometry(w,d),
+    material
+  );
+  mesh.rotation.x=-Math.PI/2;
+  mesh.position.set(x,y,z);
+  mesh.receiveShadow=true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function sphere(parent,r,material,x=0,y=0,z=0){
+  const mesh=new THREE.Mesh(
+    new THREE.SphereGeometry(r,20,16),
+    material
+  );
+  mesh.position.set(x,y,z);
+  mesh.castShadow=true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function cylinder(parent,r1,r2,h,material,x=0,y=0,z=0){
+  const mesh=new THREE.Mesh(
+    new THREE.CylinderGeometry(r1,r2,h,16),
+    material
+  );
+  mesh.position.set(x,y,z);
+  mesh.castShadow=true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function setCamera(position,target){
+  camera.position.set(...position);
+  camera.lookAt(...target);
+}
+
+function lerp(a,b,t){return a+(b-a)*t}
+function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
+
+/* CAR MODEL */
+
+function createCar(color=0x9cff49){
+  const group=new THREE.Group();
+
+  const bodyMat=mat(color,.34,.35);
+  const dark=mat(0x111722,.4,.2);
+  const glass=mat(0x83d8e8,.18,.5);
+  const tire=mat(0x080b10,.9);
+  const rim=mat(0x9aa9bb,.3,.8);
+
+  box(group,2.1,.66,4,bodyMat,0,.72,0);
+  box(group,1.55,.68,1.85,dark,0,1.28,.12);
+  box(group,1.43,.52,1.62,glass,0,1.31,.12);
+
+  box(group,1.92,.13,.7,bodyMat,0,.95,-1.45);
+  box(group,1.78,.13,.6,bodyMat,0,.97,1.62);
+
+  for(const x of [-.58,.58]){
+    box(group,.55,.12,.1,mat(0xffffff),x,.81,-2.02);
+    box(group,.55,.13,.1,mat(0xff273f),x,.78,2.02);
   }
 
-  button.addEventListener("click", () => {
-    if (saved.includes(name)) {
-      saved = saved.filter(item => item !== name);
-      button.textContent = "＋";
-      button.classList.remove("saved");
-    } else {
-      saved.push(name);
-      button.textContent = "✓";
-      button.classList.add("saved");
+  for(const x of [-1.08,1.08]){
+    for(const z of [-1.25,1.25]){
+      const wheel=new THREE.Mesh(
+        new THREE.CylinderGeometry(.43,.43,.3,18),
+        tire
+      );
+      wheel.rotation.z=Math.PI/2;
+      wheel.position.set(x,.43,z);
+      group.add(wheel);
+
+      const hub=new THREE.Mesh(
+        new THREE.CylinderGeometry(.2,.2,.315,16),
+        rim
+      );
+      hub.rotation.z=Math.PI/2;
+      hub.position.copy(wheel.position);
+      group.add(hub);
+    }
+  }
+
+  return group;
+}
+
+/* RACING GAME */
+
+function buildRace(){
+  resetScene(0x091321,0x091321);
+  scene.fog=new THREE.Fog(0x091321,65,180);
+
+  const grass=mat(0x18352d);
+  const asphalt=mat(0x252d38,.95);
+  const line=mat(0xd9e4ec);
+  const rail=mat(0xc4d0dd,.55,.35);
+
+  plane(scene,240,260,grass,0,-.42,-70);
+  box(scene,25,.45,250,asphalt,0,-.18,-65);
+
+  box(scene,.25,.08,250,mat(0xffffff),-12.2,.08,-65);
+  box(scene,.25,.08,250,mat(0xffffff),12.2,.08,-65);
+
+  const markers=[];
+
+  for(let z=-160;z<55;z+=15){
+    for(const x of [-4,4]){
+      markers.push(box(scene,.16,.035,6,line,x,.065,z));
+    }
+  }
+
+  const trees=[];
+
+  for(let i=0;i<26;i++){
+    for(const side of [-1,1]){
+      const g=new THREE.Group();
+      cylinder(g,.18,.25,2.2,mat(0x735137),0,1.1,0);
+
+      const crown=new THREE.Mesh(
+        new THREE.ConeGeometry(1.35,3.6,7),
+        mat(i%2?0x28734e:0x356a48)
+      );
+
+      crown.position.y=3.4;
+      g.add(crown);
+      g.position.set(
+        side*(17+Math.random()*5),
+        0,
+        -150+i*9+Math.random()*5
+      );
+      scene.add(g);
+      trees.push(g);
+    }
+  }
+
+  const rails=[];
+
+  for(const side of [-1,1]){
+    for(let z=-145;z<50;z+=18){
+      rails.push(
+        box(scene,.38,.8,15,rail,side*13.4,.35,z)
+      );
+    }
+  }
+
+  const player=createCar(0x9cff49);
+  scene.add(player);
+
+  const traffic=[];
+
+  function spawnTraffic(){
+    const colors=[
+      0xe84f62,0x45a9f2,0xffad42,0xa78bfa,0xe8edf4
+    ];
+
+    const lanes=[-8,0,8];
+    const car=createCar(colors[Math.floor(Math.random()*colors.length)]);
+
+    car.scale.setScalar(.94);
+    car.position.set(
+      lanes[Math.floor(Math.random()*lanes.length)],
+      0,
+      -105-Math.random()*35
+    );
+
+    scene.add(car);
+    traffic.push(car);
+  }
+
+  state.race={
+    player,markers,trees,rails,traffic,
+    spawn:0,distance:0,score:0,lives:3,
+    speed:38,gameOver:false,spawnTraffic
+  };
+
+  setCamera([0,7.5,13],[0,1,-10]);
+
+  hud("SPEED","0 km/h","DISTANCE","0 m","LIVES","♥ ♥ ♥");
+  say("DODGE TRAFFIC • HOLD SHIFT FOR NITRO");
+
+  titleEl.textContent="Neon Street Racer";
+  subtitleEl.textContent="Steer through traffic and use nitro.";
+
+  actionButton.textContent="RESTART RUN";
+
+  leftButton.style.display="inline-block";
+  rightButton.style.display="inline-block";
+  upButton.style.display="none";
+  downButton.style.display="none";
+  boostButton.style.display="inline-block";
+  powerWrap.style.display="none";
+
+  document.getElementById("gameHelp").textContent=
+    "A/D or arrow keys to steer. Hold Shift for nitro. On mobile, hold the arrow buttons.";
+}
+
+function updateRace(dt){
+  const s=state.race;
+  if(!s||s.gameOver)return;
+
+  const boosting=keys.boost;
+  const speed=boosting?60:39;
+
+  s.speed=lerp(s.speed,speed,dt*2.5);
+
+  const steer=(keys.right?1:0)-(keys.left?1:0);
+
+  s.player.position.x=clamp(
+    s.player.position.x+steer*13*dt,
+    -9.1,
+    9.1
+  );
+
+  s.player.rotation.z=lerp(s.player.rotation.z,-steer*.13,dt*7);
+  s.distance+=s.speed*dt*.95;
+
+  s.markers.forEach(m=>{
+    m.position.z+=s.speed*dt;
+    if(m.position.z>14)m.position.z-=210;
+  });
+
+  s.trees.forEach(t=>{
+    t.position.z+=s.speed*dt*.9;
+    if(t.position.z>18)t.position.z-=225;
+  });
+
+  s.rails.forEach(r=>{
+    r.position.z+=s.speed*dt*.9;
+    if(r.position.z>18)r.position.z-=210;
+  });
+
+  s.spawn-=dt;
+
+  if(s.spawn<=0){
+    s.spawnTraffic();
+    s.spawn=1.45+Math.random()*.65;
+  }
+
+  for(let i=s.traffic.length-1;i>=0;i--){
+    const car=s.traffic[i];
+    car.position.z+=Math.max(13,s.speed-13)*dt;
+
+    if(
+      Math.abs(car.position.z-s.player.position.z)<2.6 &&
+      Math.abs(car.position.x-s.player.position.x)<2.05
+    ){
+      scene.remove(car);
+      s.traffic.splice(i,1);
+      s.lives--;
+
+      say(s.lives>0?"CRASH! WATCH THE ROAD":"WRECKED! PRESS RESTART");
+
+      if(s.lives<=0){
+        s.gameOver=true;
+        s.speed=0;
+      }
+      continue;
     }
 
-    localStorage.setItem("chatSeekSaved", JSON.stringify(saved));
-    renderSaved();
+    if(car.position.z>10){
+      scene.remove(car);
+      s.traffic.splice(i,1);
+      s.score+=100;
+    }
+  }
+
+  camera.position.x=lerp(camera.position.x,s.player.position.x*.28,dt*2);
+  camera.lookAt(s.player.position.x*.18,.9,-10);
+
+  hud(
+    "SPEED",Math.round(s.speed*4.1)+" km/h",
+    "DISTANCE",Math.floor(s.distance)+" m",
+    "SCORE / LIVES",s.score+" / "+"♥".repeat(s.lives)
+  );
+}
+
+/* SPORTS HELPERS */
+
+function addGoal(){
+  const white=mat(0xf3f5f7,.45);
+  const netMat=new THREE.LineBasicMaterial({
+    color:0xc9e4d8,transparent:true,opacity:.55
+  });
+
+  const z=-10;
+
+  box(scene,.22,5.1,.22,white,-6,2.55,z);
+  box(scene,.22,5.1,.22,white,6,2.55,z);
+  box(scene,12.2,.22,.22,white,0,5.1,z);
+
+  for(let x=-5.8;x<=5.81;x+=1.15){
+    const pts=[
+      new THREE.Vector3(x,.1,z-3),
+      new THREE.Vector3(x,5,z)
+    ];
+    scene.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(pts),
+      netMat
+    ));
+  }
+
+  for(let y=.5;y<=4.9;y+=.8){
+    const pts=[
+      new THREE.Vector3(-6,y,z),
+      new THREE.Vector3(6,y,z)
+    ];
+    scene.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(pts),
+      netMat
+    ));
+  }
+}
+
+function createKeeper(){
+  const g=new THREE.Group();
+  const kit=mat(0xffcf42);
+  const skin=mat(0xd99a70);
+
+  box(g,.95,1.35,.45,kit,0,1.3,0);
+  sphere(g,.35,skin,0,2.2,0);
+
+  const arm1=box(g,.28,1.25,.32,kit,-.72,1.6,0);
+  const arm2=box(g,.28,1.25,.32,kit,.72,1.6,0);
+
+  arm1.rotation.z=-.55;
+  arm2.rotation.z=.55;
+
+  box(g,.35,.95,.35,mat(0x182236),-.28,.45,0);
+  box(g,.35,.95,.35,mat(0x182236),.28,.45,0);
+
+  g.position.set(0,0,-9.3);
+  scene.add(g);
+  return g;
+}
+
+function makeBall(color=0xffffff){
+  const g=new THREE.Group();
+  sphere(g,.38,mat(color,.5),0,0,0);
+  return g;
+}
+
+/* SOCCER GAME */
+
+function buildSoccer(){
+  resetScene(0x10291f,0x10291f);
+  scene.fog=new THREE.Fog(0x10291f,45,90);
+
+  const turf=mat(0x236b45);
+  const stripe=mat(0x2b8052);
+
+  plane(scene,48,55,turf,0,-.15,-4);
+
+  for(let z=-28;z<22;z+=8){
+    box(scene,48,.018,4,stripe,0,-.13,z);
+  }
+
+  addGoal();
+
+  const keeper=createKeeper();
+  const ball=makeBall(0xf4f5f5);
+  ball.position.set(0,.42,8);
+  scene.add(ball);
+
+  const aimRing=new THREE.Mesh(
+    new THREE.TorusGeometry(.52,.065,8,28),
+    mat(0xb7ff5a)
+  );
+
+  aimRing.position.set(0,2.2,-9.55);
+  scene.add(aimRing);
+
+  for(const side of [-1,1]){
+    box(scene,10,4,35,mat(0x26364a),side*17,2,-6);
+  }
+
+  state.soccer={
+    keeper,ball,aimRing,
+    aimX:0,aimY:2.25,
+    shots:5,goals:0,shot:null,
+    keeperTarget:0,done:false
+  };
+
+  setCamera([0,7.2,21],[0,2,-7]);
+
+  titleEl.textContent="Penalty Shootout 3D";
+  subtitleEl.textContent="Aim around the keeper and score five penalties.";
+
+  hud("GOALS","0","SHOTS LEFT","5","AIM","CENTER");
+  say("AIM WITH ARROWS • SHOOT!");
+
+  actionButton.textContent="SHOOT ⚽";
+
+  leftButton.style.display="inline-block";
+  rightButton.style.display="inline-block";
+  upButton.style.display="inline-block";
+  downButton.style.display="inline-block";
+  boostButton.style.display="none";
+  powerWrap.style.display="none";
+
+  document.getElementById("gameHelp").textContent=
+    "Use arrows or the direction buttons to aim. Press Space or SHOOT to kick.";
+}
+
+function shootSoccer(){
+  const s=state.soccer;
+  if(!s||s.shot)return;
+
+  if(s.done||s.shots<=0){
+    resetSoccerRound();
+    return;
+  }
+
+  s.shots--;
+
+  s.keeperTarget=Math.random()<.58
+    ?s.aimX+(Math.random()-.5)*1.5
+    :(Math.random()-.5)*8;
+
+  s.keeperTarget=clamp(s.keeperTarget,-4.7,4.7);
+
+  s.shot={
+    t:0,
+    start:new THREE.Vector3(0,.42,8),
+    end:new THREE.Vector3(s.aimX,s.aimY,-10)
+  };
+
+  say("SHOT TAKEN!");
+
+  hud("GOALS",s.goals,"SHOTS LEFT",s.shots,"AIM",s.aimX.toFixed(1));
+}
+
+function resetSoccerRound(){
+  const s=state.soccer;
+  if(!s)return;
+
+  s.shots=5;
+  s.goals=0;
+  s.done=false;
+  s.shot=null;
+  s.aimX=0;
+  s.aimY=2.25;
+
+  s.ball.position.set(0,.42,8);
+  s.keeper.position.x=0;
+  s.aimRing.position.set(0,2.25,-9.55);
+
+  say("NEW ROUND! TAKE FIVE PENALTIES.");
+  actionButton.textContent="SHOOT ⚽";
+  hud("GOALS","0","SHOTS LEFT","5","AIM","CENTER");
+}
+
+function updateSoccer(dt){
+  const s=state.soccer;
+  if(!s)return;
+
+  if(!s.shot&&!s.done){
+    s.keeper.position.x=lerp(
+      s.keeper.position.x,
+      Math.sin(performance.now()*.0014)*3.2,
+      dt*1.6
+    );
+
+    s.aimRing.position.set(s.aimX,s.aimY,-9.55);
+  }
+
+  if(s.shot){
+    s.shot.t+=dt*1.15;
+
+    const t=Math.min(1,s.shot.t);
+    const p=s.shot.start.clone().lerp(s.shot.end,t);
+
+    p.y+=4.1*4*t*(1-t);
+    s.ball.position.copy(p);
+
+    s.ball.rotation.x+=dt*8;
+    s.ball.rotation.z+=dt*3;
+
+    s.keeper.position.x=lerp(
+      s.keeper.position.x,
+      s.keeperTarget,
+      dt*3.8
+    );
+
+    if(t>=1){
+      const saved=Math.abs(s.keeper.position.x-s.aimX)<1.55;
+
+      if(!saved&&Math.abs(s.aimX)<5.7){
+        s.goals++;
+        say("GOAL! ⚽");
+      }else{
+        say("SAVED! THE KEEPER GOT IT.");
+      }
+
+      s.shot=null;
+      s.ball.position.set(0,.42,8);
+
+      if(s.shots===0){
+        s.done=true;
+        actionButton.textContent="PLAY AGAIN";
+        say("ROUND OVER — "+s.goals+"/5 GOALS");
+      }
+
+      hud("GOALS",s.goals,"SHOTS LEFT",s.shots,"AIM","—");
+    }
+  }
+
+  s.aimX=clamp(
+    s.aimX+((keys.right?1:0)-(keys.left?1:0))*dt*4.5,
+    -5.4,5.4
+  );
+
+  s.aimY=clamp(
+    s.aimY+((keys.up?1:0)-(keys.down?1:0))*dt*3,
+    .9,4.7
+  );
+}
+
+/* BASKETBALL GAME */
+
+function buildBasketball(){
+  resetScene(0x211b1a,0x211b1a);
+  scene.fog=new THREE.Fog(0x211b1a,45,100);
+
+  plane(scene,42,45,mat(0x9b623b),0,-.15,-2);
+
+  const white=mat(0xf2e9dc);
+
+  box(scene,.12,.025,38,white,-17,0,-2);
+  box(scene,.12,.025,38,white,17,0,-2);
+  box(scene,34,.025,.12,white,0,0,-20);
+  box(scene,34,.025,.12,white,0,0,16);
+
+  box(scene,3.8,2.3,.16,mat(0xeaf2f4),0,4.5,-9.7);
+  box(scene,1.2,.09,.12,mat(0x6e7d8b),0,3.65,-9.5);
+
+  const rim=new THREE.Mesh(
+    new THREE.TorusGeometry(.76,.075,10,36),
+    mat(0xff713a)
+  );
+
+  rim.rotation.x=Math.PI/2;
+  rim.position.set(0,3.45,-8.85);
+  scene.add(rim);
+
+  cylinder(scene,.13,.18,5,mat(0x555e6b),0,2.4,-11.1);
+
+  const ball=makeBall(0xe87932);
+  ball.position.set(0,.42,7);
+  scene.add(ball);
+
+  const aimMark=new THREE.Mesh(
+    new THREE.TorusGeometry(.22,.035,6,20),
+    mat(0xb7ff5a)
+  );
+
+  aimMark.position.set(0,3.48,-8.85);
+  scene.add(aimMark);
+
+  state.basket={
+    ball,aimMark,aimX:0,
+    shots:10,made:0,shot:null,done:false
+  };
+
+  setCamera([0,7.5,19],[0,3,-5]);
+
+  titleEl.textContent="Basketball 3D";
+  subtitleEl.textContent="Adjust horizontal aim and shot power.";
+
+  hud("MADE","0","SHOTS LEFT","10","POWER","100%");
+  say("AIM • SET POWER • SHOOT");
+
+  actionButton.textContent="SHOOT 🏀";
+
+  leftButton.style.display="inline-block";
+  rightButton.style.display="inline-block";
+  upButton.style.display="none";
+  downButton.style.display="none";
+  boostButton.style.display="none";
+  powerWrap.style.display="flex";
+
+  document.getElementById("gameHelp").textContent=
+    "Use left/right arrows to aim. Set shot power with the slider. Press Space or SHOOT.";
+}
+
+function shootBasket(){
+  const s=state.basket;
+  if(!s||s.shot)return;
+
+  if(s.done||s.shots<=0){
+    resetBasket();
+    return;
+  }
+
+  const power=Number(powerInput.value);
+  s.shots--;
+
+  s.shot={
+    t:0,
+    aimX:s.aimX,
+    power,
+    start:new THREE.Vector3(0,.42,7),
+    end:new THREE.Vector3(s.aimX,3.45,-8.85-(power-1)*13)
+  };
+
+  say("SHOT IN THE AIR!");
+
+  hud("MADE",s.made,"SHOTS LEFT",s.shots,"POWER",Math.round(power*100)+"%");
+}
+
+function resetBasket(){
+  const s=state.basket;
+  if(!s)return;
+
+  s.shots=10;
+  s.made=0;
+  s.done=false;
+  s.shot=null;
+  s.aimX=0;
+
+  s.ball.position.set(0,.42,7);
+  powerInput.value="1";
+  powerValue.textContent="100%";
+
+  actionButton.textContent="SHOOT 🏀";
+  say("NEW ROUND!");
+  hud("MADE","0","SHOTS LEFT","10","POWER","100%");
+}
+
+function updateBasket(dt){
+  const s=state.basket;
+  if(!s)return;
+
+  if(!s.shot){
+    s.aimX=clamp(
+      s.aimX+((keys.right?1:0)-(keys.left?1:0))*dt*3,
+      -4.4,4.4
+    );
+  }
+
+  s.aimMark.position.x=s.aimX;
+
+  powerValue.textContent=
+    Math.round(Number(powerInput.value)*100)+"%";
+
+  if(s.shot){
+    s.shot.t+=dt;
+
+    const t=Math.min(1,s.shot.t);
+    const p=s.shot.start.clone().lerp(s.shot.end,t);
+
+    p.y+=7.3*4*t*(1-t);
+
+    s.ball.position.copy(p);
+    s.ball.rotation.x+=dt*9;
+
+    if(t>=1){
+      const goodAim=Math.abs(s.shot.aimX)<.72;
+      const goodPower=s.shot.power>=.88&&s.shot.power<=1.12;
+
+      if(goodAim&&goodPower){
+        s.made++;
+        say("BUCKET! 🏀");
+      }else{
+        say("MISSED SHOT!");
+      }
+
+      s.ball.position.set(0,.42,7);
+      s.shot=null;
+
+      if(s.shots===0){
+        s.done=true;
+        actionButton.textContent="PLAY AGAIN";
+        say("ROUND OVER — "+s.made+"/10 MADE");
+      }
+
+      hud("MADE",s.made,"SHOTS LEFT",s.shots,"POWER",Math.round(Number(powerInput.value)*100)+"%");
+    }
+  }
+}
+
+/* BASEBALL GAME */
+
+function buildBaseball(){
+  resetScene(0x12251f,0x12251f);
+  scene.fog=new THREE.Fog(0x12251f,55,130);
+
+  plane(scene,65,65,mat(0x397348),0,-.15,-4);
+
+  const dirt=new THREE.Mesh(
+    new THREE.CircleGeometry(9,40),
+    mat(0x9d6542)
+  );
+
+  dirt.rotation.x=-Math.PI/2;
+  dirt.position.set(0,-.12,1);
+  scene.add(dirt);
+
+  const bases=[
+    [-7,0,-6],[0,0,-13],[7,0,-6],[0,0,5]
+  ];
+
+  for(const [x,y,z] of bases){
+    box(scene,.85,.12,.85,mat(0xffffff),x,.02,z);
+  }
+
+  cylinder(scene,.55,.55,1.8,mat(0x344e9c),0,.9,-15);
+  sphere(scene,.32,mat(0xd69c7b),0,2,-15);
+
+  const batter=new THREE.Group();
+
+  box(batter,.7,1.4,.5,mat(0xd8e4ec),-.65,1.15,4);
+  sphere(batter,.33,mat(0xc99471),-.65,2.05,4);
+
+  const bat=cylinder(
+    batter,.09,.14,2.2,
+    mat(0xc99a5b),.18,1.35,3.4
+  );
+
+  bat.rotation.x=Math.PI/2.4;
+  scene.add(batter);
+
+  const ball=makeBall(0xffffff);
+  ball.scale.setScalar(.48);
+  ball.position.set(0,1.1,-15);
+  scene.add(ball);
+
+  state.baseball={
+    ball,bat,aimX:0,pitchSpeed:12,
+    hits:0,homers:0,strikes:0,
+    pitchTimer:1.3,pitching:false,
+    flight:null,swung:false,
+    swingTimer:0,done:false
+  };
+
+  setCamera([0,6.3,19],[0,2,-5]);
+
+  titleEl.textContent="Home Run Derby 3D";
+  subtitleEl.textContent="Track the pitch and time your swing.";
+
+  hud("HITS","0","HOME RUNS","0","STRIKES","0 / 5");
+  say("WAIT FOR THE PITCH • SWING!");
+
+  actionButton.textContent="SWING ⚾";
+
+  leftButton.style.display="inline-block";
+  rightButton.style.display="inline-block";
+  upButton.style.display="none";
+  downButton.style.display="none";
+  boostButton.style.display="none";
+  powerWrap.style.display="none";
+
+  document.getElementById("gameHelp").textContent=
+    "Press Space or SWING when the ball approaches. Use left/right to change your hitting direction.";
+}
+
+function resetPitch(s){
+  s.ball.position.set((Math.random()-.5)*1.2,1.1,-15);
+  s.pitching=true;
+  s.swung=false;
+  s.pitchTimer=0;
+}
+
+function swingBat(){
+  const s=state.baseball;
+
+  if(!s||s.done||s.flight||s.swung)return;
+
+  s.swung=true;
+  s.swingTimer=.32;
+
+  const z=s.ball.position.z;
+
+  if(s.pitching&&z>-2.5&&z<3.2){
+
+    const timing=1-Math.min(1,Math.abs(z-.9)/3);
+    const centered=Math.abs(s.ball.position.x-s.aimX*.25)<1.5;
+
+    if(timing>.48&&centered){
+      s.hits++;
+
+      const homer=timing>.82;
+      if(homer)s.homers++;
+
+      s.flight={
+        t:0,
+        from:s.ball.position.clone(),
+        to:new THREE.Vector3(
+          s.aimX*1.5+(Math.random()-.5)*2,
+          homer?7:3,
+          -35-timing*20
+        )
+      };
+
+      s.pitching=false;
+      say(homer?"HOME RUN! ⚾":"NICE HIT!");
+    }else{
+      s.strikes++;
+      s.pitching=false;
+      say("MISS! WATCH THE TIMING.");
+    }
+
+  }else{
+    s.strikes++;
+    s.pitching=false;
+    say("SWING AND A MISS!");
+  }
+
+  if(s.strikes>=5){
+    s.done=true;
+    say("DERBY OVER — "+s.homers+" HOME RUNS!");
+    actionButton.textContent="PLAY AGAIN";
+  }
+}
+
+function updateBaseball(dt){
+  const s=state.baseball;
+  if(!s)return;
+
+  s.aimX=clamp(
+    s.aimX+((keys.right?1:0)-(keys.left?1:0))*dt*3,
+    -4,4
+  );
+
+  if(s.swingTimer>0){
+    s.swingTimer-=dt;
+    s.bat.rotation.x=lerp(s.bat.rotation.x,-1.7,dt*18);
+  }else{
+    s.bat.rotation.x=lerp(s.bat.rotation.x,-Math.PI/2.4,dt*8);
+  }
+
+  if(s.flight){
+    s.flight.t+=dt*.8;
+
+    const t=Math.min(1,s.flight.t);
+    const p=s.flight.from.clone().lerp(s.flight.to,t);
+
+    p.y+=5*4*t*(1-t);
+    s.ball.position.copy(p);
+
+    if(t>=1){
+      s.flight=null;
+      s.ball.position.set(0,1.1,-15);
+      if(!s.done){
+        s.pitchTimer=.8;
+        s.pitching=false;
+      }
+    }
+
+  }else if(s.pitching){
+
+    s.ball.position.z+=s.pitchSpeed*dt;
+
+    if(s.ball.position.z>4){
+      s.pitching=false;
+      s.strikes++;
+      say("PITCH PASSED! STRIKE.");
+
+      if(s.strikes>=5){
+        s.done=true;
+        say("DERBY OVER — "+s.homers+" HOME RUNS!");
+        actionButton.textContent="PLAY AGAIN";
+      }
+
+      s.pitchTimer=1.1;
+    }
+
+  }else if(!s.done){
+
+    s.pitchTimer-=dt;
+
+    if(s.pitchTimer<=0)resetPitch(s);
+  }
+
+  hud("HITS",s.hits,"HOME RUNS",s.homers,"STRIKES",s.strikes+" / 5");
+}
+
+/* CONTROLS */
+
+function clearKeys(){
+  Object.keys(keys).forEach(k=>keys[k]=false);
+}
+
+function setMode(mode){
+  clearKeys();
+  activeMode=mode;
+
+  gameSection.style.display="block";
+  gameSection.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
+  makeRenderer();
+  resizeRenderer();
+
+  if(mode==="race")buildRace();
+  if(mode==="soccer")buildSoccer();
+  if(mode==="basketball")buildBasketball();
+  if(mode==="baseball")buildBaseball();
+
+  lastTime=performance.now();
+}
+
+document.querySelectorAll("[data-mode]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    setMode(button.dataset.mode);
   });
 });
 
-document.getElementById("theme").addEventListener("click", () => {
-  document.body.classList.toggle("light");
+document.getElementById("restartButton").addEventListener("click",()=>{
+  if(activeMode)setMode(activeMode);
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
-renderSaved();
-applyFilters();
-</script>
+document.getElementById("exitButton").addEventListener("click",()=>{
+  activeMode=null;
+  clearKeys();
+  gameSection.style.display="none";
+  window.scrollTo({
+    top:document.getElementById("games").offsetTop-20,
+    behavior:"smooth"
+  });
+});
 
+powerInput.addEventListener("input",()=>{
+  powerValue.textContent=
+    Math.round(Number(powerInput.value)*100)+"%";
+});
+
+function performAction(){
+  if(!activeMode)return;
+
+  if(activeMode==="soccer"){
+    if(state.soccer?.done)resetSoccerRound();
+    else shootSoccer();
+  }
+
+  if(activeMode==="basketball"){
+    if(state.basket?.done)resetBasket();
+    else shootBasket();
+  }
+
+  if(activeMode==="baseball"){
+    if(state.baseball?.done)setMode("baseball");
+    else swingBat();
+  }
+
+  if(activeMode==="race")setMode("race");
+}
+
+actionButton.addEventListener("click",performAction);
+
+function bindHold(button,key){
+  const on=event=>{
+    event.preventDefault();
+    keys[key]=true;
+    button.classList.add("pressed");
+  };
+
+  const off=event=>{
+    event.preventDefault();
+    keys[key]=false;
+    button.classList.remove("pressed");
+  };
+
+  button.addEventListener("pointerdown",on);
+  button.addEventListener("pointerup",off);
+  button.addEventListener("pointerleave",off);
+  button.addEventListener("pointercancel",off);
+}
+
+bindHold(leftButton,"left");
+bindHold(rightButton,"right");
+bindHold(upButton,"up");
+bindHold(downButton,"down");
+bindHold(boostButton,"boost");
+
+window.addEventListener("keydown",event=>{
+  const k=event.key.toLowerCase();
+
+  if(["arrowleft","arrowright","arrowup","arrowdown"," "].includes(k)){
+    event.preventDefault();
+  }
+
+  if(k==="arrowleft"||k==="a")keys.left=true;
+  if(k==="arrowright"||k==="d")keys.right=true;
+  if(k==="arrowup"||k==="w")keys.up=true;
+  if(k==="arrowdown"||k==="s")keys.down=true;
+  if(k==="shift")keys.boost=true;
+
+  if(k===" "&&!event.repeat)performAction();
+
+  if(k==="escape"&&activeMode){
+    activeMode=null;
+    gameSection.style.display="none";
+    clearKeys();
+  }
+});
+
+window.addEventListener("keyup",event=>{
+  const k=event.key.toLowerCase();
+
+  if(k==="arrowleft"||k==="a")keys.left=false;
+  if(k==="arrowright"||k==="d")keys.right=false;
+  if(k==="arrowup"||k==="w")keys.up=false;
+  if(k==="arrowdown"||k==="s")keys.down=false;
+  if(k==="shift")keys.boost=false;
+});
+
+/* GAME LOOP */
+
+function animate(now){
+  requestAnimationFrame(animate);
+
+  const dt=Math.min((now-(lastTime||now))/1000,.04);
+  lastTime=now;
+
+  if(!renderer||!scene||!camera)return;
+
+  if(activeMode==="race")updateRace(dt);
+  if(activeMode==="soccer")updateSoccer(dt);
+  if(activeMode==="basketball")updateBasket(dt);
+  if(activeMode==="baseball")updateBaseball(dt);
+
+  renderer.render(scene,camera);
+}
+
+document.getElementById("year").textContent=
+  new Date().getFullYear();
+
+requestAnimationFrame(animate);
+</script>
 </body>
 </html>
