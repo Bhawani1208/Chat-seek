@@ -2,8 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Chat Seek 3D Arcade</title>
 <style>
 *{box-sizing:border-box}
@@ -26,33 +25,25 @@ h1{font-size:clamp(38px,7vw,76px);margin:0 0 8px;letter-spacing:3px;text-shadow:
 </style>
 </head>
 <body>
-
 <div id="game"></div>
-
 <div id="menu">
 <div id="panel">
 <h1>CHAT SEEK</h1>
 <p>Choose your 3D world. Every sport has moving players and active opponents.</p>
 <div class="games">
-<button class="gameBtn" onclick="startGame('race')">🏎️ GRAND PRIX
-<small>Huge winding 3D track · rivals · nitro</small></button>
-<button class="gameBtn" onclick="startGame('soccer')">⚽ SOCCER
-<small>Teammates · defenders · goalkeeper · passing</small></button>
-<button class="gameBtn" onclick="startGame('basket')">🏀 BASKETBALL
-<small>3D court · moving teammates · defenders</small></button>
-<button class="gameBtn" onclick="startGame('baseball')">⚾ BASEBALL
-<small>3D field · pitcher · batting · fielders</small></button>
+<button class="gameBtn" onclick="startGame('race')">🏎️ GRAND PRIX<small>Huge winding 3D track · rivals · nitro</small></button>
+<button class="gameBtn" onclick="startGame('soccer')">⚽ SOCCER<small>Teammates · defenders · goalkeeper · passing</small></button>
+<button class="gameBtn" onclick="startGame('basket')">🏀 BASKETBALL<small>3D court · moving teammates · defenders</small></button>
+<button class="gameBtn" onclick="startGame('baseball')">⚾ BASEBALL<small>3D field · pitcher · batting · fielders</small></button>
 </div>
 <div id="notice">Best played on desktop. Three.js loads from a CDN, so an internet connection is required.</div>
 </div>
 </div>
-
 <div id="hud"><div id="stats">CHAT SEEK 3D</div></div>
 <button id="back" onclick="showMenu()">← MENU</button>
 <div id="help">WASD / Arrow keys to move · SPACE to shoot / swing · E to pass · SHIFT to sprint / nitro</div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-
 <script>
 (()=>{
 const host=document.getElementById('game'),
@@ -72,212 +63,111 @@ const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 function mat(color,rough=.8,metal=0){
 return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
 }
-
 function box(w,h,d,m,x=0,y=h/2,z=0){
 let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
-o.position.set(x,y,z);
-scene.add(o);
-return o;
+o.position.set(x,y,z);scene.add(o);return o;
 }
-
 function sphere(r,m,x=0,y=r,z=0){
 let o=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),m);
-o.position.set(x,y,z);
-scene.add(o);
-return o;
+o.position.set(x,y,z);scene.add(o);return o;
 }
-
 function cyl(rt,rb,h,m,x=0,y=h/2,z=0){
 let o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,12),m);
-o.position.set(x,y,z);
-scene.add(o);
-return o;
+o.position.set(x,y,z);scene.add(o);return o;
 }
-
 function group(){
-let g=new THREE.Group();
-scene.add(g);
-return g;
+let g=new THREE.Group();scene.add(g);return g;
 }
-
 function person(color,x,z,scale=1){
-let g=group();
-g.position.set(x,0,z);
-g.scale.setScalar(scale);
-
-let body=new THREE.Mesh(
-new THREE.CapsuleGeometry(.34,.65,4,8),mat(color)
-);
-body.position.y=1.05;
-g.add(body);
-
-let head=new THREE.Mesh(
-new THREE.SphereGeometry(.22,12,10),mat(0xf0c49b)
-);
-head.position.y=1.72;
-g.add(head);
-
+let g=group();g.position.set(x,0,z);g.scale.setScalar(scale);
+let body=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.65,4,8),mat(color));
+body.position.y=1.05;g.add(body);
+let head=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),mat(0xf0c49b));
+head.position.y=1.72;g.add(head);
 let limbs=[];
-
 for(let s of [-1,1]){
-let leg=new THREE.Mesh(
-new THREE.CapsuleGeometry(.105,.48,3,6),mat(0x182536)
-);
-leg.position.set(s*.16,.38,0);
-g.add(leg);
-limbs.push(leg);
-
-let arm=new THREE.Mesh(
-new THREE.CapsuleGeometry(.08,.4,3,6),mat(color)
-);
-arm.position.set(s*.4,1.1,0);
-g.add(arm);
-limbs.push(arm);
+let leg=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.48,3,6),mat(0x182536));
+leg.position.set(s*.16,.38,0);g.add(leg);limbs.push(leg);
+let arm=new THREE.Mesh(new THREE.CapsuleGeometry(.08,.4,3,6),mat(color));
+arm.position.set(s*.4,1.1,0);g.add(arm);limbs.push(arm);
 }
-
-g.userData={limbs,phase:Math.random()*6};
-return g;
+g.userData={limbs,phase:Math.random()*6};return g;
 }
-
 function makeBall(color=0xffffff,r=.22){
-let b=new THREE.Mesh(
-new THREE.SphereGeometry(r,20,16),mat(color,.45)
-);
-scene.add(b);
-return b;
+let b=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),mat(color,.45));
+scene.add(b);return b;
 }
-
 function init(){
-if(!window.THREE){
-alert('3D engine could not load. Check your internet connection and refresh.');
-return false;
-}
-
+if(!window.THREE){alert('3D engine could not load. Check your internet connection and refresh.');return false;}
 host.innerHTML='';
 scene=new THREE.Scene();
 scene.background=new THREE.Color(mode==='race'?0x83c8f2:0x8dc7ed);
 scene.fog=new THREE.Fog(mode==='race'?0x83c8f2:0x8dc7ed,100,mode==='race'?650:180);
-
 camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,1600);
-
 renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 host.appendChild(renderer.domElement);
-
 clock=new THREE.Clock();
-
 scene.add(new THREE.HemisphereLight(0xe5f6ff,0x46523b,2));
-
 let sun=new THREE.DirectionalLight(0xffffff,2.2);
-sun.position.set(60,100,30);
-sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);
-scene.add(sun);
-
-gameObjects=[];
-team=[];
-foes=[];
-crowd=[];
-rivals=[];
-score=0;
-worldTime=0;
-progress=0;
-speed=0;
-lane=0;
-shotCooldown=0;
-
+sun.position.set(60,100,30);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);scene.add(sun);
+gameObjects=[];team=[];foes=[];crowd=[];rivals=[];
+score=0;worldTime=0;progress=0;speed=0;lane=0;shotCooldown=0;
 if(mode==='race')buildRace();
 if(mode==='soccer')buildSoccer();
 if(mode==='basket')buildBasket();
 if(mode==='baseball')buildBaseball();
-
 return true;
 }
 
-/* =========================
-   GRAND PRIX - HUGE TRACK
-========================= */
-
+/* GRAND PRIX */
 function buildRace(){
 scene.background=new THREE.Color(0x82c8ed);
-
 box(1500,1,1500,mat(0x347a39),0,-.7,0);
-
 let pts=[
-V(0,0,0),V(0,0,-130),V(85,0,-230),
-V(220,0,-270),V(350,0,-210),V(420,0,-70),
-V(390,0,100),V(300,0,230),V(150,0,300),
-V(-30,0,280),V(-190,0,200),V(-260,0,60),
+V(0,0,0),V(0,0,-130),V(85,0,-230),V(220,0,-270),
+V(350,0,-210),V(420,0,-70),V(390,0,100),V(300,0,230),
+V(150,0,300),V(-30,0,280),V(-190,0,200),V(-260,0,60),
 V(-230,0,-100),V(-130,0,-210),V(0,0,-130)
 ];
-
 trackCurve=new THREE.CatmullRomCurve3(pts,true,'catmullrom',.35);
 trackLen=trackCurve.getLength();
-
-let verts=[],inds=[],uv=[];
-let N=1100;
-
+let verts=[],inds=[],uv=[],N=1100;
 for(let i=0;i<=N;i++){
-let t=i/N;
-let p=trackCurve.getPointAt(t);
-let tan=trackCurve.getTangentAt(t);
+let t=i/N,p=trackCurve.getPointAt(t),tan=trackCurve.getTangentAt(t);
 let side=new THREE.Vector3(-tan.z,0,tan.x).normalize();
-
 for(let j=0;j<2;j++){
 let q=p.clone().addScaledVector(side,j?9:-9);
-verts.push(q.x,.08,q.z);
-uv.push(t*50,j);
+verts.push(q.x,.08,q.z);uv.push(t*50,j);
 }
-
-if(i<N){
-let a=i*2;
-inds.push(a,a+1,a+2,a+1,a+3,a+2);
+if(i<N){let a=i*2;inds.push(a,a+1,a+2,a+1,a+3,a+2);}
 }
-}
-
 let geo=new THREE.BufferGeometry();
 geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
 geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-geo.setIndex(inds);
-geo.computeVertexNormals();
-
-let road=new THREE.Mesh(geo,mat(0x30343b,.95));
-road.receiveShadow=true;
-scene.add(road);
-
+geo.setIndex(inds);geo.computeVertexNormals();
+let road=new THREE.Mesh(geo,mat(0x30343b,.95));road.receiveShadow=true;scene.add(road);
 for(let i=0;i<N;i+=2){
-let t=i/N;
-let p=trackCurve.getPointAt(t);
-let tan=trackCurve.getTangentAt(t);
+let t=i/N,p=trackCurve.getPointAt(t),tan=trackCurve.getTangentAt(t);
 let side=new THREE.Vector3(-tan.z,0,tan.x).normalize();
-
 for(let s of [-1,1]){
 let q=p.clone().addScaledVector(side,s*9.4);
 box(.35,.55,.5,mat(0xe9e9e9),q.x,.35,q.z);
 }
 }
-
-// Grandstands, spectators, trees and scenery
 for(let i=0;i<180;i++){
-let t=i/180;
-let p=trackCurve.getPointAt(t);
-let tan=trackCurve.getTangentAt(t);
+let t=i/180,p=trackCurve.getPointAt(t),tan=trackCurve.getTangentAt(t);
 let side=new THREE.Vector3(-tan.z,0,tan.x).normalize();
-
 for(let s of [-1,1]){
 let q=p.clone().addScaledVector(side,s*(23+(i%4)*3));
-
 if(i%3===0){
 box(15,5,5,mat(i%2?0x294b70:0x384c62),q.x,2.5,q.z);
-
 for(let n=0;n<16;n++){
-let sp=person(
-[0xff4b4b,0xffd34d,0xeeeeee,0x36c7ff][n%4],
-q.x-7+n*.9,q.z-3,.45
-);
+let sp=person([0xff4b4b,0xffd34d,0xeeeeee,0x36c7ff][n%4],q.x-7+n*.9,q.z-3,.45);
 crowd.push(sp);
 }
 }else{
@@ -286,628 +176,263 @@ sphere(2.2,mat(0x24723b),q.x,5.2,q.z);
 }
 }
 }
-
-// Track structures
 for(let t of [.12,.48,.78]){
-let p=trackCurve.getPointAt(t);
-let tan=trackCurve.getTangentAt(t);
+let p=trackCurve.getPointAt(t),tan=trackCurve.getTangentAt(t);
 let side=new THREE.Vector3(-tan.z,0,tan.x).normalize();
-
 for(let s of [-1,1]){
 let q=p.clone().addScaledVector(side,10);
 box(1,8,1,mat(0xeeeeee),q.x,4,q.z);
 }
-
 let arch=box(21,1,2,mat(0xe52d3d),p.x,8,p.z);
 arch.rotation.y=Math.atan2(tan.x,tan.z);
 }
-
-// Rival cars
 for(let i=0;i<7;i++){
-let t=i/7;
-let p=trackCurve.getPointAt(t);
-
-let car=makeCar([
-0xff3333,0x00d5ff,0xffd22e,
-0xeeeeee,0x8c55ff,0xff7a24,0x28dd82
-][i]);
-
-rivals.push({
-mesh:car,
-t:(t+.015)%1,
-pace:.000035+Math.random()*.000018,
-lane:(i%3-1)*3.5
-});
+let t=i/7,p=trackCurve.getPointAt(t);
+let car=makeCar([0xff3333,0x00d5ff,0xffd22e,0xeeeeee,0x8c55ff,0xff7a24,0x28dd82][i]);
+rivals.push({mesh:car,t:(t+.015)%1,pace:.000035+Math.random()*.000018,lane:(i%3-1)*3.5});
 }
-
 player=makeCar(0x19d9ff);
-player.position.copy(trackCurve.getPointAt(0));
-player.position.y=.6;
-
+player.position.copy(trackCurve.getPointAt(0));player.position.y=.6;
 camera.position.set(0,12,22);
-
 stats.textContent='GRAND PRIX | SPEED 0 | LAP 1 | NITRO: SHIFT';
-
 help.textContent='W / ↑ accelerate · S / ↓ brake · A/D steer · SHIFT nitro · Avoid rivals and stay on the huge circuit';
 }
-
 function makeCar(color){
 let g=group();
-
-let body=new THREE.Mesh(
-new THREE.BoxGeometry(2.3,.65,4.4),mat(color,.35,.3)
-);
-body.position.y=.65;
-g.add(body);
-
-let nose=new THREE.Mesh(
-new THREE.BoxGeometry(1.3,.25,1.5),mat(color)
-);
-nose.position.set(0,.9,-1.55);
-g.add(nose);
-
-let cabin=new THREE.Mesh(
-new THREE.BoxGeometry(1.4,.55,1.5),mat(0x182b3c,.2,.4)
-);
-cabin.position.set(0,1.1,.25);
-g.add(cabin);
-
-for(let x of [-1.15,1.15]){
-for(let z of [-1.35,1.35]){
-let w=new THREE.Mesh(
-new THREE.CylinderGeometry(.42,.42,.28,16),
-mat(0x111111)
-);
-w.rotation.z=Math.PI/2;
-w.position.set(x,.42,z);
-g.add(w);
-}
+let body=new THREE.Mesh(new THREE.BoxGeometry(2.3,.65,4.4),mat(color,.35,.3));
+body.position.y=.65;g.add(body);
+let nose=new THREE.Mesh(new THREE.BoxGeometry(1.3,.25,1.5),mat(color));
+nose.position.set(0,.9,-1.55);g.add(nose);
+let cabin=new THREE.Mesh(new THREE.BoxGeometry(1.4,.55,1.5),mat(0x182b3c,.2,.4));
+cabin.position.set(0,1.1,.25);g.add(cabin);
+for(let x of [-1.15,1.15])for(let z of [-1.35,1.35]){
+let w=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.28,16),mat(0x111111));
+w.rotation.z=Math.PI/2;w.position.set(x,.42,z);g.add(w);
 }
 return g;
 }
 
-/* =========================
-   SOCCER
-========================= */
-
+/* SOCCER */
 function buildSoccer(){
 box(100,.5,70,mat(0x238b42),0,-.3,0);
-
-for(let x=-45;x<50;x+=10){
-box(9.9,.015,69,mat(x%20?0x278f45:0x23823d),x,0,0);
-}
-
+for(let x=-45;x<50;x+=10)box(9.9,.015,69,mat(x%20?0x278f45:0x23823d),x,0,0);
 let white=mat(0xffffff);
 box(.15,.05,60,white,0,.03,0);
-
-let circle=new THREE.Mesh(
-new THREE.TorusGeometry(8,.12,8,64),white
-);
-circle.rotation.x=Math.PI/2;
-circle.position.y=.08;
-scene.add(circle);
-
+let circle=new THREE.Mesh(new THREE.TorusGeometry(8,.12,8,64),white);
+circle.rotation.x=Math.PI/2;circle.position.y=.08;scene.add(circle);
 for(let z of [-29,29]){
 box(12,4,.6,white,0,2,z);
-box(.5,4,8,white,-6,2,z);
-box(.5,4,8,white,6,2,z);
+box(.5,4,8,white,-6,2,z);box(.5,4,8,white,6,2,z);
 }
-
-// Your team
-player=person(0x087bff,0,15,1.15);
-team.push(player);
-
-for(let p of [[-15,9],[15,8],[-9,-4],[9,-5]]){
-team.push(person(0x087bff,p[0],p[1]));
-}
-
-// Opponents
-for(let p of [[-18,-12],[-7,-9],[7,-10],[18,-13]]){
-foes.push(person(0xd92736,p[0],p[1]));
-}
-
-// Goalkeeper
-let keeper=person(0xffd52d,0,-27,1.1);
-foes.push(keeper);
-keeper.userData.keeper=true;
-
-ball=makeBall(0xffffff,.55);
-ball.position.set(0,.6,13);
-
-camera.position.set(0,34,43);
-camera.lookAt(0,0,0);
-
+player=person(0x087bff,0,15,1.15);team.push(player);
+for(let p of [[-15,9],[15,8],[-9,-4],[9,-5]])team.push(person(0x087bff,p[0],p[1]));
+for(let p of [[-18,-12],[-7,-9],[7,-10],[18,-13]])foes.push(person(0xd92736,p[0],p[1]));
+let keeper=person(0xffd52d,0,-27,1.1);foes.push(keeper);keeper.userData.keeper=true;
+ball=makeBall(0xffffff,.55);ball.position.set(0,.6,13);
+camera.position.set(0,34,43);camera.lookAt(0,0,0);
 stats.textContent='SOCCER | BLUE TEAM | SCORE 0 - 0';
 help.textContent='WASD move · E pass to a teammate · SPACE shoot · SHIFT sprint · Q switch player';
 }
 
-/* =========================
-   BASKETBALL
-========================= */
-
+/* BASKETBALL */
 function buildBasket(){
 box(60,.5,38,mat(0xb87942),0,-.3,0);
-
 for(let x of [-27,27]){
 box(1,4,12,mat(0xffffff),x,2,0);
 box(.4,2,.4,mat(0xff6b19),x,3,0);
-
-let hoop=new THREE.Mesh(
-new THREE.TorusGeometry(1,.09,8,32),mat(0xff5b1b)
-);
-hoop.rotation.x=Math.PI/2;
-hoop.position.set(x>0?x-1.1:x+1.1,3,0);
-scene.add(hoop);
+let hoop=new THREE.Mesh(new THREE.TorusGeometry(1,.09,8,32),mat(0xff5b1b));
+hoop.rotation.x=Math.PI/2;hoop.position.set(x>0?x-1.1:x+1.1,3,0);scene.add(hoop);
 }
-
-let line=new THREE.Mesh(
-new THREE.TorusGeometry(7,.08,8,48),mat(0xffffff)
-);
-line.rotation.x=Math.PI/2;
-line.position.y=.02;
-scene.add(line);
-
-player=person(0x147cff,0,10,1.15);
-team.push(player);
+let line=new THREE.Mesh(new THREE.TorusGeometry(7,.08,8,48),mat(0xffffff));
+line.rotation.x=Math.PI/2;line.position.y=.02;scene.add(line);
+player=person(0x147cff,0,10,1.15);team.push(player);
 team.push(person(0x147cff,-9,2),person(0x147cff,9,-2));
-
-foes.push(
-person(0xe12d36,3,4),
-person(0xe12d36,-7,-5),
-person(0xe12d36,10,0)
-);
-
-ball=makeBall(0xd77a24,.48);
-ball.position.set(0,1,9);
-
+foes.push(person(0xe12d36,3,4),person(0xe12d36,-7,-5),person(0xe12d36,10,0));
+ball=makeBall(0xd77a24,.48);ball.position.set(0,1,9);
 camera.position.set(0,31,37);
-
 stats.textContent='BASKETBALL | POINTS 0';
 help.textContent='WASD move · E pass · SPACE shoot · SHIFT sprint · Teammates and defenders move around the court';
 }
 
-/* =========================
-   BASEBALL
-========================= */
-
+/* BASEBALL */
 function buildBaseball(){
 box(130,.5,130,mat(0x347d3c),0,-.3,0);
-
-let dirt=new THREE.Mesh(
-new THREE.CircleGeometry(34,64),mat(0xb67b4b)
-);
-dirt.rotation.x=-Math.PI/2;
-dirt.position.y=.02;
-scene.add(dirt);
-
-let diamond=[
-V(0,.1,0),V(-15,.1,-15),
-V(0,.1,-30),V(15,.1,-15)
-];
-
-for(let p of diamond){
-box(2,.25,2,mat(0xffffff),p.x,.2,p.z);
-}
-
+let dirt=new THREE.Mesh(new THREE.CircleGeometry(34,64),mat(0xb67b4b));
+dirt.rotation.x=-Math.PI/2;dirt.position.y=.02;scene.add(dirt);
+let diamond=[V(0,.1,0),V(-15,.1,-15),V(0,.1,-30),V(15,.1,-15)];
+for(let p of diamond)box(2,.25,2,mat(0xffffff),p.x,.2,p.z);
 cyl(3,3,.5,mat(0xb77b4b),0,.25,-15);
-
-player=person(0x176de5,0,10,1.15);
-team.push(player);
-
-let batter=person(0x176de5,-2,11);
-team.push(batter);
-
-foes.push(
-person(0xd92d35,0,-15),
-person(0xd92d35,-24,-30),
-person(0xd92d35,24,-30),
-person(0xd92d35,-34,0),
-person(0xd92d35,34,0)
-);
-
-ball=makeBall(0xffffff,.3);
-ball.position.set(0,1,-15);
-
+player=person(0x176de5,0,10,1.15);team.push(player);
+let batter=person(0x176de5,-2,11);team.push(batter);
+foes.push(person(0xd92d35,0,-15),person(0xd92d35,-24,-30),person(0xd92d35,24,-30),person(0xd92d35,-34,0),person(0xd92d35,34,0));
+ball=makeBall(0xffffff,.3);ball.position.set(0,1,-15);
 camera.position.set(0,30,44);
-
 stats.textContent='BASEBALL | HITS 0';
 help.textContent='SPACE swing · WASD move batter · E request pitch · Hit timing matters; fielders chase the ball';
 }
 
-/* =========================
-   PLAYER ANIMATION
-========================= */
-
+/* PLAYER ANIMATION */
 function animatePeople(arr,dt){
 for(let p of arr){
-let u=p.userData;
-u.phase+=dt*8;
-u.limbs.forEach((l,i)=>{
-l.rotation.x=Math.sin(u.phase+(i%2)*Math.PI)*.55;
-});
+let u=p.userData;u.phase+=dt*8;
+u.limbs.forEach((l,i)=>{l.rotation.x=Math.sin(u.phase+(i%2)*Math.PI)*.55;});
 }
 }
-
 function movePerson(p,tx,tz,dt,rate=5){
-let dx=tx-p.position.x;
-let dz=tz-p.position.z;
-let d=Math.hypot(dx,dz);
-
-if(d>.3){
-let step=Math.min(d,rate*dt);
-p.position.x+=dx/d*step;
-p.position.z+=dz/d*step;
-}
+let dx=tx-p.position.x,dz=tz-p.position.z,d=Math.hypot(dx,dz);
+if(d>.3){let step=Math.min(d,rate*dt);p.position.x+=dx/d*step;p.position.z+=dz/d*step;}
 }
 
-/* =========================
-   SOCCER GAME LOGIC
-========================= */
-
+/* SOCCER GAME LOGIC */
 function updateSoccer(dt){
-let x=(keys.KeyD||keys.ArrowRight?1:0)-
-(keys.KeyA||keys.ArrowLeft?1:0);
-
-let z=(keys.KeyS||keys.ArrowDown?1:0)-
-(keys.KeyW||keys.ArrowUp?1:0);
-
+let x=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+let z=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);
 let boost=keys.ShiftLeft||keys.ShiftRight?1.5:1;
 let controlled=player;
-
-controlled.position.x=THREE.MathUtils.clamp(
-controlled.position.x+x*9*boost*dt,-46,46
-);
-
-controlled.position.z=THREE.MathUtils.clamp(
-controlled.position.z+z*9*boost*dt,-30,30
-);
-
+controlled.position.x=THREE.MathUtils.clamp(controlled.position.x+x*9*boost*dt,-46,46);
+controlled.position.z=THREE.MathUtils.clamp(controlled.position.z+z*9*boost*dt,-30,30);
 let dist=controlled.position.distanceTo(ball.position);
-
 if(dist<2.3){
-ball.position.x=controlled.position.x;
-ball.position.z=controlled.position.z-1.2;
-
+ball.position.x=controlled.position.x;ball.position.z=controlled.position.z-1.2;
 if(keys.Space&&shotCooldown<=0){
-ball.userData={
-vx:(-ball.position.x)*.18,
-vz:-24,
-vy:8
-};
-shotCooldown=.6;
+ball.userData={vx:(-ball.position.x)*.18,vz:-24,vy:8};shotCooldown=.6;
 }
-
 if(keys.KeyE&&shotCooldown<=0){
-let mate=team.slice(1).sort(
-(a,b)=>a.position.distanceTo(controlled.position)-
-b.position.distanceTo(controlled.position)
-)[0];
-
+let mate=team.slice(1).sort((a,b)=>a.position.distanceTo(controlled.position)-b.position.distanceTo(controlled.position))[0];
 ball.position.set(controlled.position.x,1,controlled.position.z-1);
-
-ball.userData={
-vx:(mate.position.x-controlled.position.x)*.7,
-vz:(mate.position.z-controlled.position.z)*.7-5,
-vy:2
-};
-shotCooldown=.5;
+ball.userData={vx:(mate.position.x-controlled.position.x)*.7,vz:(mate.position.z-controlled.position.z)*.7-5,vy:2};shotCooldown=.5;
 }
 }
-
-// Teammates move into attacking support positions
 team.slice(1).forEach((p,i)=>{
-let targetX=i%2?
-controlled.position.x+10:
-controlled.position.x-10;
-
+let targetX=i%2?controlled.position.x+10:controlled.position.x-10;
 let targetZ=-10-i*3;
-
-movePerson(
-p,
-THREE.MathUtils.clamp(targetX,-40,40),
-targetZ,dt,4.8
-);
-
-if(p.position.distanceTo(ball.position)<2&&Math.abs(ball.position.z)>3){
-ball.userData={vx:0,vz:-9,vy:1};
-}
+movePerson(p,THREE.MathUtils.clamp(targetX,-40,40),targetZ,dt,4.8);
+if(p.position.distanceTo(ball.position)<2&&Math.abs(ball.position.z)>3)ball.userData={vx:0,vz:-9,vy:1};
 });
-
-// Defenders chase the ball and goalkeeper tracks it
 foes.forEach((p,i)=>{
-let tx=ball.position.x;
-let tz=ball.position.z;
-
-if(p.userData.keeper){
-tx=THREE.MathUtils.clamp(ball.position.x,-5,5);
-tz=-26;
-}else if(i%2){
-tx=ball.position.x+Math.sin(worldTime+i)*2;
-tz=ball.position.z+2;
-}else{
-tx=ball.position.x;
-tz=ball.position.z+3;
-}
-
+let tx=ball.position.x,tz=ball.position.z;
+if(p.userData.keeper){tx=THREE.MathUtils.clamp(ball.position.x,-5,5);tz=-26;}
+else if(i%2){tx=ball.position.x+Math.sin(worldTime+i)*2;tz=ball.position.z+2;}
+else{tx=ball.position.x;tz=ball.position.z+3;}
 movePerson(p,tx,tz,dt,p.userData.keeper?4.2:5.5);
-
 if(!p.userData.keeper&&p.position.distanceTo(ball.position)<1.5){
-ball.userData={
-vx:(-ball.position.x)*.3,
-vz:7,
-vy:2
-};
+ball.userData={vx:(-ball.position.x)*.3,vz:7,vy:2};
 }
 });
-
 if(ball.userData){
-ball.position.x+=ball.userData.vx*dt;
-ball.position.z+=ball.userData.vz*dt;
+ball.position.x+=ball.userData.vx*dt;ball.position.z+=ball.userData.vz*dt;
 ball.position.y=Math.max(.55,ball.position.y+ball.userData.vy*dt);
 ball.userData.vy-=16*dt;
-
 if(ball.position.y<=.56)ball.userData.vy=0;
-
-ball.userData.vx*=.99;
-ball.userData.vz*=.99;
+ball.userData.vx*=.99;ball.userData.vz*=.99;
 }
-
 ball.position.x=THREE.MathUtils.clamp(ball.position.x,-49,49);
 ball.position.z=THREE.MathUtils.clamp(ball.position.z,-34,34);
-
-if(ball.position.z<-32){
-score++;
-ball.position.set(0,.6,13);
-ball.userData=null;
-}
-
-if(ball.position.z>32){
-ball.position.set(0,.6,13);
-ball.userData=null;
-}
-
-camera.position.lerp(
-V(controlled.position.x,34,controlled.position.z+39),dt*2
-);
-camera.lookAt(
-controlled.position.x,0,controlled.position.z-4
-);
-
+if(ball.position.z<-32){score++;ball.position.set(0,.6,13);ball.userData=null;}
+if(ball.position.z>32){ball.position.set(0,.6,13);ball.userData=null;}
+camera.position.lerp(V(controlled.position.x,34,controlled.position.z+39),dt*2);
+camera.lookAt(controlled.position.x,0,controlled.position.z-4);
 stats.textContent=`SOCCER | BLUE TEAM | GOALS ${score}`;
 }
 
-/* =========================
-   BASKETBALL GAME LOGIC
-========================= */
-
+/* BASKETBALL GAME LOGIC */
 function updateBasket(dt){
-let x=(keys.KeyD?1:0)-(keys.KeyA?1:0);
-let z=(keys.KeyS?1:0)-(keys.KeyW?1:0);
-
-player.position.x=THREE.MathUtils.clamp(
-player.position.x+x*10*dt,-25,25
-);
-
-player.position.z=THREE.MathUtils.clamp(
-player.position.z+z*10*dt,-16,16
-);
-
-team.slice(1).forEach((p,i)=>{
-movePerson(
-p,
-player.position.x+(i?10:-10),
-player.position.z-5,dt,4
-);
-});
-
-foes.forEach((p,i)=>{
-movePerson(
-p,
-player.position.x+(i-1)*3,
-player.position.z-2,dt,5
-);
-});
-
+let x=(keys.KeyD?1:0)-(keys.KeyA?1:0),z=(keys.KeyS?1:0)-(keys.KeyW?1:0);
+player.position.x=THREE.MathUtils.clamp(player.position.x+x*10*dt,-25,25);
+player.position.z=THREE.MathUtils.clamp(player.position.z+z*10*dt,-16,16);
+team.slice(1).forEach((p,i)=>movePerson(p,player.position.x+(i?10:-10),player.position.z-5,dt,4));
+foes.forEach((p,i)=>movePerson(p,player.position.x+(i-1)*3,player.position.z-2,dt,5));
 if(ball.userData){
-ball.position.addScaledVector(ball.userData.v,dt);
-ball.userData.v.y-=15*dt;
-
-if(ball.position.y<.5){
-ball.position.y=.5;
-ball.userData=null;
-}
-}else if(player.position.distanceTo(ball.position)<2){
-ball.position.set(player.position.x,1.3,player.position.z-1);
-}
-
+ball.position.addScaledVector(ball.userData.v,dt);ball.userData.v.y-=15*dt;
+if(ball.position.y<.5){ball.position.y=.5;ball.userData=null;}
+}else if(player.position.distanceTo(ball.position)<2){ball.position.set(player.position.x,1.3,player.position.z-1);}
 if(keys.Space&&shotCooldown<=0){
 ball.position.set(player.position.x,1.8,player.position.z-1);
-ball.userData={
-v:V(player.position.x<0?-18:18,11,-14)
-};
-shotCooldown=.7;
-score++;
+ball.userData={v:V(player.position.x<0?-18:18,11,-14)};shotCooldown=.7;score++;
 }
-
 if(keys.KeyE&&shotCooldown<=0){
-let mate=team[1];
-ball.position.set(mate.position.x,1.3,mate.position.z);
-shotCooldown=.4;
+let mate=team[1];ball.position.set(mate.position.x,1.3,mate.position.z);shotCooldown=.4;
 }
-
-camera.position.lerp(
-V(player.position.x,32,player.position.z+35),dt*2
-);
+camera.position.lerp(V(player.position.x,32,player.position.z+35),dt*2);
 camera.lookAt(player.position.x,0,player.position.z);
-
 stats.textContent=`BASKETBALL | SHOTS ${score}`;
 }
 
-/* =========================
-   BASEBALL GAME LOGIC
-========================= */
-
+/* BASEBALL GAME LOGIC */
 function updateBaseball(dt){
 let x=(keys.KeyD?1:0)-(keys.KeyA?1:0);
-
-player.position.x=THREE.MathUtils.clamp(
-player.position.x+x*7*dt,-8,8
-);
-
-if(!ball.userData&&worldTime%4<dt){
-ball.position.set(0,1,-15);
-ball.userData={v:V(0,0,13),pitch:true};
-}
-
+player.position.x=THREE.MathUtils.clamp(player.position.x+x*7*dt,-8,8);
+if(!ball.userData&&worldTime%4<dt){ball.position.set(0,1,-15);ball.userData={v:V(0,0,13),pitch:true};}
 if(ball.userData){
 ball.position.addScaledVector(ball.userData.v,dt);
-
-if(
-ball.userData.pitch&&
-keys.Space&&
-ball.position.z>-4&&
-ball.position.z<5&&
-shotCooldown<=0
-){
-ball.userData.v=V((Math.random()-.5)*15,9,24);
-ball.userData.pitch=false;
-score++;
-shotCooldown=1;
+if(ball.userData.pitch&&keys.Space&&ball.position.z>-4&&ball.position.z<5&&shotCooldown<=0){
+ball.userData.v=V((Math.random()-.5)*15,9,24);ball.userData.pitch=false;score++;shotCooldown=1;
 }
-
 if(!ball.userData.pitch){
 ball.userData.v.y-=12*dt;
-
-foes.slice(1).forEach(p=>{
-movePerson(p,ball.position.x,ball.position.z,dt,7);
-});
-
-if(ball.position.z>35||ball.position.y<.3){
-ball.userData=null;
+foes.slice(1).forEach(p=>movePerson(p,ball.position.x,ball.position.z,dt,7));
+if(ball.position.z>35||ball.position.y<.3)ball.userData=null;
+}else if(ball.position.z>7)ball.userData=null;
 }
-}else if(ball.position.z>7){
-ball.userData=null;
-}
-}
-
 camera.position.lerp(V(0,30,43),dt*1.5);
 camera.lookAt(0,0,-8);
-
 stats.textContent=`BASEBALL | HITS ${score}`;
 }
 
-/* =========================
-   RACING GAME LOGIC
-========================= */
-
+/* RACING GAME LOGIC */
 function updateRace(dt){
-let accel=keys.KeyW||keys.ArrowUp;
-let brake=keys.KeyS||keys.ArrowDown;
+let accel=keys.KeyW||keys.ArrowUp,brake=keys.KeyS||keys.ArrowDown;
 let nitro=keys.ShiftLeft||keys.ShiftRight;
-
 speed+=(accel?42:0)-(brake?65:0)-speed*1.2;
 speed=THREE.MathUtils.clamp(speed,0,nitro?115:82);
-
 progress=(progress+speed*dt/(trackLen)*.8)%1;
-
-lane=THREE.MathUtils.clamp(
-lane+((keys.KeyD?1:0)-(keys.KeyA?1:0))*dt*12,
--7,7
-);
-
-let p=trackCurve.getPointAt(progress);
-let tan=trackCurve.getTangentAt(progress);
+lane=THREE.MathUtils.clamp(lane+((keys.KeyD?1:0)-(keys.KeyA?1:0))*dt*12,-7,7);
+let p=trackCurve.getPointAt(progress),tan=trackCurve.getTangentAt(progress);
 let side=new THREE.Vector3(-tan.z,0,tan.x).normalize();
-
-player.position.copy(p).addScaledVector(side,lane);
-player.position.y=.6;
+player.position.copy(p).addScaledVector(side,lane);player.position.y=.6;
 player.rotation.y=Math.atan2(tan.x,tan.z);
-
 rivals.forEach(r=>{
 r.t=(r.t+r.pace*dt*(speed>35?1.4:1))%1;
-
-let q=trackCurve.getPointAt(r.t);
-let t=trackCurve.getTangentAt(r.t);
+let q=trackCurve.getPointAt(r.t),t=trackCurve.getTangentAt(r.t);
 let s=new THREE.Vector3(-t.z,0,t.x).normalize();
-
 r.mesh.position.copy(q).addScaledVector(s,r.lane);
-r.mesh.position.y=.6;
-r.mesh.rotation.y=Math.atan2(t.x,t.z);
+r.mesh.position.y=.6;r.mesh.rotation.y=Math.atan2(t.x,t.z);
 });
-
-camera.position.lerp(
-player.position.clone().add(V(-tan.x*18,10,-tan.z*18)),
-dt*3
-);
-
-camera.lookAt(
-player.position.clone().add(V(0,1,0)).addScaledVector(tan,10)
-);
-
-stats.textContent=
-`GRAND PRIX | SPEED ${Math.round(speed*2.4)} KM/H | LAP 1 | RIVALS ${rivals.length} | ${nitro?'NITRO BOOST':''}`;
+camera.position.lerp(player.position.clone().add(V(-tan.x*18,10,-tan.z*18)),dt*3);
+camera.lookAt(player.position.clone().add(V(0,1,0)).addScaledVector(tan,10));
+stats.textContent=`GRAND PRIX | SPEED ${Math.round(speed*2.4)} KM/H | LAP 1 | RIVALS ${rivals.length} | ${nitro?'NITRO BOOST':''}`;
 }
 
-/* =========================
-   MAIN LOOP
-========================= */
-
+/* MAIN LOOP */
 function frame(){
 if(!running)return;
-
 requestAnimationFrame(frame);
-
 let dt=Math.min(clock.getDelta(),.04);
-worldTime+=dt;
-shotCooldown=Math.max(0,shotCooldown-dt);
-
+worldTime+=dt;shotCooldown=Math.max(0,shotCooldown-dt);
 animatePeople([...team,...foes,...crowd],dt);
-
 if(mode==='race')updateRace(dt);
 if(mode==='soccer')updateSoccer(dt);
 if(mode==='basket')updateBasket(dt);
 if(mode==='baseball')updateBaseball(dt);
-
 renderer.render(scene,camera);
 }
 
 window.startGame=function(m){
-mode=m;
-if(!init())return;
-
-menu.style.display='none';
-hud.style.display='block';
-back.style.display='block';
-running=true;
-clock.start();
-frame();
+mode=m;if(!init())return;
+menu.style.display='none';hud.style.display='block';back.style.display='block';
+running=true;clock.start();frame();
 };
-
 window.showMenu=function(){
-running=false;
-menu.style.display='flex';
-hud.style.display='none';
-back.style.display='none';
-host.innerHTML='';
+running=false;menu.style.display='flex';hud.style.display='none';back.style.display='none';host.innerHTML='';
 };
-
 window.addEventListener('keydown',e=>{
 keys[e.code]=true;
-if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){
-e.preventDefault();
-}
+if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
 });
-
 window.addEventListener('keyup',e=>keys[e.code]=false);
-
 window.addEventListener('resize',()=>{
-if(camera&&renderer){
-camera.aspect=innerWidth/innerHeight;
-camera.updateProjectionMatrix();
-renderer.setSize(innerWidth,innerHeight);
-}
+if(camera&&renderer){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}
 });
-
 })();
 </script>
 </body>
