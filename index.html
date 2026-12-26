@@ -1,8 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Chat Seek 3D Arcade</title>
 <style>
 *{box-sizing:border-box}
@@ -42,7 +42,6 @@ h1{font-size:clamp(38px,7vw,76px);margin:0 0 8px;letter-spacing:3px;text-shadow:
 <div id="hud"><div id="stats">CHAT SEEK 3D</div></div>
 <button id="back" onclick="showMenu()">← MENU</button>
 <div id="help">WASD / Arrow keys to move · SPACE to shoot / swing · E to pass · SHIFT to sprint / nitro</div>
-
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (()=>{
@@ -52,14 +51,12 @@ hud=document.getElementById('hud'),
 stats=document.getElementById('stats'),
 help=document.getElementById('help'),
 back=document.getElementById('back');
-
 let scene,camera,renderer,clock,mode='',running=false,keys={},
 player,ball,team=[],foes=[],crowd=[],rivals=[],
 trackCurve,trackLen=0,progress=0,speed=0,lane=0,
 score=0,shotCooldown=0,gameObjects=[],worldTime=0;
 
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
-
 function mat(color,rough=.8,metal=0){
 return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
 }
@@ -416,7 +413,6 @@ if(mode==='basket')updateBasket(dt);
 if(mode==='baseball')updateBaseball(dt);
 renderer.render(scene,camera);
 }
-
 window.startGame=function(m){
 mode=m;if(!init())return;
 menu.style.display='none';hud.style.display='block';back.style.display='block';
