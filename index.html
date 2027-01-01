@@ -104,7 +104,23 @@ function updateWorld(dt){
  if(keys.Digit1){keys.Digit1=false;window.startGame('race');return}if(keys.Digit2){keys.Digit2=false;window.startGame('soccer');return}if(keys.Digit3){keys.Digit3=false;window.startGame('basket');return}if(keys.Digit4){keys.Digit4=false;window.startGame('baseball');return}
  const desired=V(player.position.x,player.position.y+12,player.position.z+25);camera.position.lerp(desired,Math.min(1,dt*4));camera.lookAt(player.position.x,1.2,player.position.z);
 }
-function buildRace(){scene.background=new THREE.Color(0x82c8ed);let ground=box(1500,1,1500,mat(0x347a39),0,-.7,0);let pts=[V(0,0,0),V(0,0,-130),V(85,0,-230),V(220,0,-270),V(350,0,-210),V(420,0,-70),V(390,0,100),V(300,0,230),V(150,0,300),V(-30,0,280),V(-190,0,200),V(-260,0,60),V(-230,0,-100),V(-130,0,-210),V(0,0,-130)];trackCurve=new THREE.CatmullRomCurve3(pts,true,'catmullrom',.35);trackLen=trackCurve.getLength();let verts=[],inds=[],uv=[];let N=520;for(let i=0;i<=N;i++){let t=i/N,p=trackCurve.getPointAt(t),tan=trackCurve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x).normalize();for(let j=0;j<2;j++){let q=p.clone().addScaledVector(side,j?9:-9);verts.push(q.x,.08,q.z);uv.push(t*50,j)}if(i<N){let a=i*2;inds.push(a,a+1,a+2,a+1,a+3,a+2)}}let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(inds);geo.computeVertexNormals();let road=new THREE.Mesh(geo,mat(0x30343b,.95));road.receiveShadow=true;scene.add(road);
+function buildRace(){scene.background=new THREE.Color(0x82c8ed);let ground=box(1500,1,1500,mat(0x347a39),0,-.7,0);let pts=[
+V(0,0,0),
+V(0,0,-130),
+V(85,0,-230),
+V(220,0,-270),
+V(350,0,-210),
+V(420,0,-70),
+V(390,0,100),
+V(300,0,230),
+V(150,0,300),
+V(-30,0,280),
+V(-190,0,200),
+V(-260,0,60),
+V(-230,0,-100),
+V(-130,0,-210),
+V(0,0,-130)
+];;trackCurve=new THREE.CatmullRomCurve3(pts,true,'catmullrom',.35);trackLen=trackCurve.getLength();let verts=[],inds=[],uv=[];let N=520;for(let i=0;i<=N;i++){let t=i/N,p=trackCurve.getPointAt(t),tan=trackCurve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x).normalize();for(let j=0;j<2;j++){let q=p.clone().addScaledVector(side,j?9:-9);verts.push(q.x,.08,q.z);uv.push(t*50,j)}if(i<N){let a=i*2;inds.push(a,a+1,a+2,a+1,a+3,a+2)}}let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(inds);geo.computeVertexNormals();let road=new THREE.Mesh(geo,mat(0x30343b,.95));road.receiveShadow=true;scene.add(road);
 for(let i=0;i<N;i+=8){let t=i/N,p=trackCurve.getPointAt(t),tan=trackCurve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x).normalize();for(let s of [-1,1]){let q=p.clone().addScaledVector(side,s*9.4);box(.35,.55,.5,mat(0xe9e9e9),q.x,.35,q.z)}}
 for(let i=0;i<48;i++){let t=i/180,p=trackCurve.getPointAt(t),tan=trackCurve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x).normalize();for(let s of [-1,1]){let q=p.clone().addScaledVector(side,s*(23+(i%4)*3));if(i%3===0){box(15,5,5,mat(i%2?0x294b70:0x384c62),q.x,2.5,q.z);for(let n=0;n<7;n++){let sp=person([0xff4b4b,0xffd34d,0xeeeeee,0x36c7ff][n%4],q.x-6+n*1.8,q.z-3,.42);crowd.push(sp)}}else{cyl(.25,.45,5,mat(0x634a2b),q.x,2.5,q.z);sphere(2.2,mat(0x24723b),q.x,5.2,q.z)}}}
 for(let t of [.12,.48,.78]){let p=trackCurve.getPointAt(t),tan=trackCurve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x).normalize();for(let s of [-1,1]){let q=p.clone().addScaledVector(side,10);box(1,8,1,mat(0xeeeeee),q.x,4,q.z)}let arch=box(21,1,2,mat(0xe52d3d),p.x,8,p.z);arch.rotation.y=Math.atan2(tan.x,tan.z)}
@@ -358,3 +374,4 @@ window.openExternalGame=function(){const v=document.getElementById('gameUrl').va
 window.addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault()});window.addEventListener('keyup',e=>keys[e.code]=false);window.addEventListener('resize',()=>{if(camera&&renderer){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}});
 })();
 </script></body></html>
+f
